@@ -13,20 +13,18 @@
  * Visual concept candidates:
  * 1. Velvet jewelry ring box (deep forest green velvet, brass clasp)
  * 2. Warm red paper envelope with wax seal (cream cardstock, crimson seal)
- * 3. Midnight-black & electric-gold VIP online Oripa / gacha machine (obsidian ground,
- *    blinding holographic rainbow foils, glass-shatter fake-outs, slot-machine escalation,
- *    warning sirens, triple-seal tap break)
+ * 3. Midnight-black & electric-gold pachinko / VIP online Oripa fever cabinet
  *
- * Chosen: #3 pushed to absolute absurd maximum hype.
- * Fake "N grade dud" -> screen crack shatter -> gold SSR -> rarity roulette overdrive ->
- * system overload glitch -> absurd value counter ("측정 불가!!") -> 3-tap seal break ->
- * blinding whiteout -> dead silence -> plain white card saying "메리크리스마스 ㅋ".
+ * Chosen: #3 pushed into pure fever-dream overdrive:
+ * Fake N dud -> glass shatter + slash -> SSR gold -> blast doors slam shut & rip open ->
+ * 7-7-7 pachinko slot fever -> lightning bolts + danmaku comment storm + expanding shockwaves ->
+ * CRITICAL ERROR + ₩999,999,999,999 overflow counter -> 5-tap rapid-fire seal smash ->
+ * blinding whiteout + abrupt dead silence -> plain white card saying "메리크리스마스 ㅋ".
  */
 
 :root {
-  --bg: #08070d;
+  --bg: #06050a;
   --gold: #ffd966;
-  --gold-deep: #d4941c;
   --crimson: #ff2e55;
   --cyan: #2cf6ff;
   --violet: #b04cff;
@@ -64,14 +62,51 @@ body {
   touch-action: manipulation;
 }
 
-/* FX Canvas */
+/* Canvas for confetti, coins, shockwaves, lightning */
 #fx-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 6;
+  z-index: 8;
+}
+
+/* Danmaku (flying live chat hype) layer */
+#danmaku-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 18;
+}
+.danmaku-item {
+  position: absolute;
+  left: 100%;
+  white-space: nowrap;
+  font-family: "Black Han Sans", "Do Hyeon", sans-serif;
+  font-size: 26px;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 14px rgba(255, 217, 102, 0.85);
+  animation: flyLeft linear forwards;
+  will-change: transform;
+}
+.danmaku-item.gold {
+  color: #ffe066;
+  font-size: 32px;
+  text-shadow: 0 0 18px #ff9d2e, 0 2px 8px #000;
+}
+.danmaku-item.rainbow {
+  background: linear-gradient(90deg, #ff2e55, #ffd966, #39ff9c, #2cf6ff, #b04cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.95));
+  font-size: 34px;
+}
+@keyframes flyLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100vw - 140%)); }
 }
 
 /* Background radial aura */
@@ -81,9 +116,9 @@ body {
   z-index: 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 42%, rgba(255, 200, 60, 0.22) 0%, rgba(176, 76, 255, 0.16) 34%, rgba(8, 7, 13, 0.96) 72%),
+    radial-gradient(circle at 50% 42%, rgba(255, 200, 60, 0.24) 0%, rgba(176, 76, 255, 0.18) 34%, rgba(6, 5, 10, 0.97) 72%),
     linear-gradient(180deg, #0b0816 0%, #050408 100%);
-  transition: background 0.35s ease, opacity 0.35s ease;
+  transition: background 0.28s ease, opacity 0.28s ease;
 }
 .bg-aura.tier-dud {
   background: radial-gradient(circle at 50% 48%, #262a34 0%, #101218 55%, #07080b 100%);
@@ -93,25 +128,32 @@ body {
   filter: none;
   animation: none;
 }
-.bg-aura.tier-blue {
-  background: radial-gradient(circle at 50% 45%, rgba(44, 246, 255, 0.45) 0%, rgba(20, 80, 220, 0.36) 35%, #040713 78%);
-}
 .bg-aura.tier-gold {
-  background: radial-gradient(circle at 50% 45%, rgba(255, 232, 120, 0.72) 0%, rgba(235, 130, 10, 0.48) 40%, #150b02 82%);
+  background: radial-gradient(circle at 50% 45%, rgba(255, 232, 120, 0.78) 0%, rgba(235, 130, 10, 0.55) 42%, #150b02 84%);
 }
 .bg-aura.tier-rainbow {
   background: conic-gradient(from 0deg at 50% 50%, #ff2e55, #ffd966, #39ff9c, #2cf6ff, #b04cff, #ff2e55);
-  filter: blur(50px) saturate(1.55);
-  opacity: 0.82;
-  animation: auraSpin 2.2s linear infinite;
+  filter: blur(44px) saturate(1.7);
+  opacity: 0.9;
+  animation: auraSpin 1.4s linear infinite;
+}
+.bg-aura.tier-strobe {
+  background: conic-gradient(from 0deg at 50% 50%, #fff, #ff2e55, #ffd966, #39ff9c, #2cf6ff, #b04cff, #fff);
+  filter: blur(28px) saturate(2);
+  opacity: 0.96;
+  animation: auraSpin 0.6s linear infinite, strobePulse 0.16s steps(2) infinite;
+}
+@keyframes strobePulse {
+  0% { filter: blur(28px) brightness(0.85) saturate(2); }
+  100% { filter: blur(28px) brightness(1.65) saturate(2); }
 }
 .bg-aura.tier-warning {
-  background: radial-gradient(circle at 50% 50%, rgba(255, 20, 60, 0.82) 0%, rgba(110, 0, 24, 0.85) 52%, #080002 88%);
-  animation: warnPulse 0.35s ease-in-out infinite alternate;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 20, 60, 0.88) 0%, rgba(120, 0, 24, 0.9) 52%, #080002 88%);
+  animation: warnPulse 0.22s ease-in-out infinite alternate;
 }
 @keyframes warnPulse {
-  from { filter: brightness(0.85); }
-  to { filter: brightness(1.3); }
+  from { filter: brightness(0.8); }
+  to { filter: brightness(1.45); }
 }
 .bg-aura.tier-calm {
   background: #f6f4ef;
@@ -120,8 +162,8 @@ body {
   animation: none;
 }
 @keyframes auraSpin {
-  from { transform: scale(1.5) rotate(0deg); }
-  to { transform: scale(1.5) rotate(360deg); }
+  from { transform: scale(1.6) rotate(0deg); }
+  to { transform: scale(1.6) rotate(360deg); }
 }
 
 /* Rotating sun rays */
@@ -129,44 +171,78 @@ body {
   position: fixed;
   left: 50%;
   top: 46%;
-  width: 240vmax;
-  height: 240vmax;
+  width: 260vmax;
+  height: 260vmax;
   transform: translate(-50%, -50%);
   z-index: 1;
   pointer-events: none;
   background: repeating-conic-gradient(
     from 0deg,
-    rgba(255, 220, 105, 0.09) 0deg 8deg,
+    rgba(255, 220, 105, 0.1) 0deg 8deg,
     transparent 8deg 20deg
   );
-  animation: spinSlow 22s linear infinite;
+  animation: spinSlow 20s linear infinite;
   opacity: 0.9;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.2s ease;
 }
 .sunburst.fast {
   background: repeating-conic-gradient(
     from 0deg,
-    rgba(255, 255, 255, 0.3) 0deg 5deg,
-    rgba(255, 217, 102, 0.18) 5deg 11deg,
+    rgba(255, 255, 255, 0.35) 0deg 5deg,
+    rgba(255, 217, 102, 0.22) 5deg 11deg,
     transparent 11deg 18deg
   );
-  animation: spinSlow 3.4s linear infinite;
+  animation: spinSlow 2.6s linear infinite;
 }
 .sunburst.insane {
   background: repeating-conic-gradient(
     from 0deg,
-    rgba(255, 46, 85, 0.32) 0deg 4deg,
-    rgba(255, 217, 102, 0.32) 4deg 8deg,
-    rgba(44, 246, 255, 0.3) 8deg 12deg,
-    rgba(255, 255, 255, 0.35) 12deg 15deg,
+    rgba(255, 46, 85, 0.42) 0deg 4deg,
+    rgba(255, 217, 102, 0.42) 4deg 8deg,
+    rgba(44, 246, 255, 0.38) 8deg 12deg,
+    rgba(255, 255, 255, 0.48) 12deg 15deg,
     transparent 15deg 18deg
   );
-  animation: spinSlow 1.6s linear infinite;
+  animation: spinSlow 0.95s linear infinite;
 }
 .sunburst.hidden { opacity: 0; }
 @keyframes spinSlow {
   from { transform: translate(-50%, -50%) rotate(0deg); }
   to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Blast Doors (Fake-out #2!) */
+.blast-door {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  z-index: 38;
+  background: linear-gradient(180deg, #1b1506 0%, #3d2c09 45%, #161005 100%);
+  border: 4px solid #ffd966;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9), 0 0 36px rgba(255, 217, 102, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.blast-door.left { left: 0; transform: translateX(-108%); border-right-width: 6px; }
+.blast-door.right { right: 0; transform: translateX(108%); border-left-width: 6px; }
+.blast-door.closed.left { transform: translateX(0); }
+.blast-door.closed.right { transform: translateX(0); }
+.blast-door::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 2px dashed rgba(255, 217, 102, 0.45);
+}
+.door-text {
+  font-family: "Black Han Sans", sans-serif;
+  font-size: 48px;
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(255, 217, 102, 0.9);
+  letter-spacing: 0.08em;
 }
 
 /* Glass shatter SVG overlay */
@@ -178,13 +254,11 @@ body {
   pointer-events: none;
   z-index: 28;
   opacity: 0;
-  transition: opacity 0.12s ease;
+  transition: opacity 0.08s ease;
 }
-#crack-overlay.show {
-  opacity: 1;
-}
+#crack-overlay.show { opacity: 1; }
 
-/* White / red flash overlay */
+/* Flash overlay */
 .flash-overlay {
   position: fixed;
   inset: 0;
@@ -192,14 +266,14 @@ body {
   opacity: 0;
   pointer-events: none;
   z-index: 50;
-  transition: opacity 0.08s ease;
+  transition: opacity 0.06s ease;
 }
 .flash-overlay.red { background: #ff1744; }
 .flash-overlay.gold { background: #ffe484; }
 .flash-overlay.on { opacity: 1; }
 .flash-overlay.fade {
   opacity: 0;
-  transition: opacity 0.75s ease;
+  transition: opacity 0.72s ease;
 }
 
 /* Warning stripes */
@@ -207,7 +281,7 @@ body {
   position: fixed;
   left: 0;
   right: 0;
-  height: 34px;
+  height: 36px;
   z-index: 32;
   background: repeating-linear-gradient(
     -45deg,
@@ -218,8 +292,8 @@ body {
   );
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.12s ease;
-  animation: stripeMove 0.45s linear infinite;
+  transition: opacity 0.1s ease;
+  animation: stripeMove 0.35s linear infinite;
 }
 .warning-bar.top { top: 0; }
 .warning-bar.bottom { bottom: 0; }
@@ -235,20 +309,20 @@ body {
   left: -30%;
   top: 48%;
   width: 160%;
-  height: 22px;
+  height: 26px;
   background: linear-gradient(90deg, transparent, #fff, #ffd966, #fff, transparent);
-  box-shadow: 0 0 38px #ffd966, 0 0 80px #fff;
+  box-shadow: 0 0 42px #ffd966, 0 0 90px #fff;
   transform: rotate(-18deg) scaleX(0);
   opacity: 0;
-  z-index: 40;
+  z-index: 42;
   pointer-events: none;
 }
 .slash-beam.fire {
-  animation: slashAnim 0.42s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+  animation: slashAnim 0.38s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
 }
 @keyframes slashAnim {
   0% { transform: rotate(-18deg) scaleX(0) scaleY(1); opacity: 1; }
-  45% { transform: rotate(-18deg) scaleX(1) scaleY(2.8); opacity: 1; }
+  45% { transform: rotate(-18deg) scaleX(1) scaleY(3.4); opacity: 1; }
   100% { transform: rotate(-18deg) scaleX(1.1) scaleY(0.1); opacity: 0; }
 }
 
@@ -261,8 +335,8 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 217, 102, 0.4);
-  background: rgba(12, 10, 20, 0.68);
+  border: 1px solid rgba(255, 217, 102, 0.45);
+  background: rgba(12, 10, 20, 0.72);
   backdrop-filter: blur(8px);
   color: var(--gold);
   display: flex;
@@ -278,10 +352,10 @@ body {
   border-color: rgba(0, 0, 0, 0.12);
 }
 
-/* Shake classes */
-.shake-sm { animation: shakeSm 0.14s linear infinite; }
-.shake-lg { animation: shakeLg 0.1s linear infinite; }
-.shake-xl { animation: shakeXl 0.07s linear infinite; }
+/* Screen shake */
+.shake-sm { animation: shakeSm 0.12s linear infinite; }
+.shake-lg { animation: shakeLg 0.09s linear infinite; }
+.shake-xl { animation: shakeXl 0.06s linear infinite; }
 @keyframes shakeSm {
   0%, 100% { transform: translate(0, 0); }
   25% { transform: translate(-4px, 3px); }
@@ -290,22 +364,22 @@ body {
 }
 @keyframes shakeLg {
   0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  20% { transform: translate(-8px, 6px) rotate(-1deg); }
-  40% { transform: translate(8px, -7px) rotate(1.1deg); }
-  60% { transform: translate(-9px, -5px) rotate(-0.9deg); }
-  80% { transform: translate(9px, 7px) rotate(1deg); }
+  20% { transform: translate(-9px, 7px) rotate(-1.1deg); }
+  40% { transform: translate(9px, -8px) rotate(1.2deg); }
+  60% { transform: translate(-10px, -5px) rotate(-1deg); }
+  80% { transform: translate(10px, 8px) rotate(1.1deg); }
 }
 @keyframes shakeXl {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  25% { transform: translate(-12px, 9px) scale(1.03) rotate(-1.6deg); }
-  50% { transform: translate(11px, -10px) scale(0.99) rotate(1.6deg); }
-  75% { transform: translate(-10px, -8px) scale(1.02) rotate(-1.2deg); }
+  25% { transform: translate(-14px, 11px) scale(1.04) rotate(-2deg); }
+  50% { transform: translate(13px, -12px) scale(0.98) rotate(2deg); }
+  75% { transform: translate(-12px, -9px) scale(1.03) rotate(-1.6deg); }
 }
 
 /* App Shell */
 .stage {
   position: relative;
-  z-index: 10;
+  z-index: 12;
   width: 100%;
   max-width: 480px;
   height: 100%;
@@ -326,7 +400,7 @@ body {
   padding: calc(16px + var(--safe-t)) 20px calc(28px + var(--safe-b));
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.2s ease;
 }
 .screen.active {
   opacity: 1;
@@ -339,8 +413,8 @@ body {
   align-self: flex-start;
   overflow: hidden;
   border-radius: 999px;
-  border: 1px solid rgba(255, 217, 102, 0.5);
-  background: rgba(25, 10, 32, 0.85);
+  border: 1.5px solid rgba(255, 217, 102, 0.6);
+  background: rgba(30, 8, 22, 0.88);
   padding: 8px 14px;
   min-width: 0;
 }
@@ -350,42 +424,38 @@ body {
   font-size: 13px;
   font-weight: 700;
   color: var(--gold);
-  animation: tickerScroll 12s linear infinite;
+  animation: tickerScroll 10s linear infinite;
 }
 @keyframes tickerScroll {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 
-.hero-header {
-  text-align: center;
-  margin-top: 6px;
-}
+.hero-header { text-align: center; margin-top: 6px; }
 .hero-sub {
   font-family: "Do Hyeon", "Pretendard", sans-serif;
   font-size: 16px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--gold);
-  text-shadow: 0 0 16px rgba(255, 217, 102, 0.75);
+  text-shadow: 0 0 18px rgba(255, 217, 102, 0.85);
   margin-bottom: 4px;
 }
 .hero-title {
   font-family: "Black Han Sans", "Do Hyeon", sans-serif;
-  font-size: clamp(34px, 9.5vw, 48px);
-  line-height: 1.06;
+  font-size: clamp(36px, 10vw, 50px);
+  line-height: 1.05;
   font-weight: 400;
   background: linear-gradient(180deg, #ffffff 0%, #ffe699 42%, #ff9d2e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 4px 20px rgba(255, 165, 30, 0.65));
+  filter: drop-shadow(0 4px 22px rgba(255, 165, 30, 0.72));
 }
 
 .pack-wrap {
   position: relative;
-  width: 212px;
-  height: 298px;
-  perspective: 900px;
+  width: 214px;
+  height: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -393,55 +463,45 @@ body {
 }
 .pack-glow {
   position: absolute;
-  inset: -28px;
+  inset: -30px;
   border-radius: 36px;
   background: conic-gradient(from 0deg, #ff2e55, #ffd966, #39ff9c, #2cf6ff, #b04cff, #ff2e55);
   filter: blur(28px);
-  opacity: 0.78;
-  animation: auraSpinSlow 3.8s linear infinite;
+  opacity: 0.85;
+  animation: auraSpinSlow 3s linear infinite;
 }
 @keyframes auraSpinSlow {
   from { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.08); }
+  50% { transform: rotate(180deg) scale(1.1); }
   to { transform: rotate(360deg) scale(1); }
 }
-
 .pack-card {
   position: relative;
   width: 100%;
   height: 100%;
   border-radius: 18px;
-  background: linear-gradient(135deg, #2d1452 0%, #0f071c 45%, #471622 100%);
-  border: 2.5px solid rgba(255, 224, 130, 0.95);
-  box-shadow:
-    0 24px 52px rgba(0, 0, 0, 0.78),
-    inset 0 0 32px rgba(255, 217, 102, 0.3);
+  background: linear-gradient(135deg, #35115e 0%, #0f071c 45%, #541423 100%);
+  border: 2.5px solid rgba(255, 224, 130, 0.98);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.82), inset 0 0 36px rgba(255, 217, 102, 0.35);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   padding: 20px 16px;
   overflow: hidden;
-  animation: packFloat 2.8s ease-in-out infinite;
+  animation: packFloat 2.4s ease-in-out infinite;
 }
 @keyframes packFloat {
-  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-  50% { transform: translateY(-10px) rotate(1.5deg); }
+  0%, 100% { transform: translateY(0) rotate(-1.8deg); }
+  50% { transform: translateY(-11px) rotate(1.8deg); }
 }
-.pack-card:active { transform: scale(0.95); }
+.pack-card:active { transform: scale(0.94); }
 .pack-card::before {
   content: "";
   position: absolute;
   inset: -40%;
-  background: linear-gradient(
-    115deg,
-    transparent 34%,
-    rgba(255, 255, 255, 0.16) 44%,
-    rgba(255, 225, 130, 0.52) 50%,
-    rgba(44, 246, 255, 0.32) 55%,
-    transparent 66%
-  );
-  animation: foilSweep 2.1s ease-in-out infinite;
+  background: linear-gradient(115deg, transparent 34%, rgba(255,255,255,0.2) 44%, rgba(255,225,130,0.58) 50%, rgba(44,246,255,0.38) 55%, transparent 66%);
+  animation: foilSweep 1.7s ease-in-out infinite;
   pointer-events: none;
 }
 @keyframes foilSweep {
@@ -453,13 +513,7 @@ body {
   left: 0;
   right: 0;
   height: 12px;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(255, 217, 102, 0.38) 0px,
-    rgba(255, 217, 102, 0.38) 3px,
-    rgba(0, 0, 0, 0.4) 3px,
-    rgba(0, 0, 0, 0.4) 6px
-  );
+  background: repeating-linear-gradient(90deg, rgba(255,217,102,0.42) 0px, rgba(255,217,102,0.42) 3px, rgba(0,0,0,0.42) 3px, rgba(0,0,0,0.42) 6px);
 }
 .pack-crimp.top { top: 0; }
 .pack-crimp.bottom { bottom: 0; }
@@ -475,17 +529,17 @@ body {
 .pack-center { text-align: center; z-index: 2; }
 .pack-q {
   font-family: "Black Han Sans", sans-serif;
-  font-size: 88px;
+  font-size: 92px;
   line-height: 1;
   background: linear-gradient(180deg, #fff 0%, #ffd966 55%, #ff2e55 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 22px rgba(255, 217, 102, 0.8));
+  filter: drop-shadow(0 0 24px rgba(255, 217, 102, 0.9));
 }
 .pack-label {
   font-family: "Do Hyeon", sans-serif;
-  font-size: 20px;
+  font-size: 21px;
   color: #fff;
   margin-top: 4px;
 }
@@ -511,140 +565,108 @@ body {
 }
 .odds-cell {
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 12px;
   padding: 8px 6px;
   text-align: center;
 }
 .odds-cell.secret {
-  background: rgba(255, 217, 102, 0.18);
-  border-color: rgba(255, 217, 102, 0.85);
-  box-shadow: 0 0 18px rgba(255, 217, 102, 0.35);
+  background: rgba(255, 217, 102, 0.2);
+  border-color: rgba(255, 217, 102, 0.9);
+  box-shadow: 0 0 22px rgba(255, 217, 102, 0.42);
 }
-.odds-grade {
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--muted);
-}
+.odds-grade { font-family: "Barlow Condensed", sans-serif; font-size: 15px; font-weight: 700; color: var(--muted); }
 .odds-cell.secret .odds-grade { color: var(--gold); }
-.odds-val {
-  font-family: "Barlow Condensed", "Pretendard", sans-serif;
-  font-size: 17px;
-  font-weight: 700;
-  color: #fff;
-  margin-top: 2px;
-}
+.odds-val { font-family: "Barlow Condensed", "Pretendard", sans-serif; font-size: 17px; font-weight: 700; color: #fff; margin-top: 2px; }
 
 .cta-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; }
 .pull-btn {
   position: relative;
   width: 100%;
-  min-height: 62px;
+  min-height: 64px;
   border: none;
   border-radius: 18px;
   cursor: pointer;
   overflow: hidden;
   font-family: "Black Han Sans", "Do Hyeon", sans-serif;
-  font-size: 27px;
+  font-size: 28px;
   letter-spacing: 0.03em;
   color: #1c0f00;
-  background: linear-gradient(180deg, #fff5b8 0%, #ffd046 48%, #f09510 100%);
-  box-shadow:
-    0 8px 0 #945200,
-    0 18px 40px rgba(255, 190, 40, 0.65),
-    inset 0 2px 2px rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, #fff7c2 0%, #ffd046 48%, #f09510 100%);
+  box-shadow: 0 8px 0 #945200, 0 20px 44px rgba(255, 190, 40, 0.72), inset 0 2px 2px rgba(255, 255, 255, 0.95);
   transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 .pull-btn::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.7) 50%, transparent 70%);
-  animation: foilSweep 1.8s ease-in-out infinite;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.75) 50%, transparent 70%);
+  animation: foilSweep 1.5s ease-in-out infinite;
 }
-.pull-btn:active {
-  transform: translateY(5px);
-  box-shadow: 0 3px 0 #945200, 0 6px 16px rgba(255, 190, 40, 0.45);
-}
-.pull-note {
-  margin-top: 12px;
-  font-size: 13px;
-  color: var(--muted);
-}
+.pull-btn:active { transform: translateY(5px); box-shadow: 0 3px 0 #945200, 0 6px 16px rgba(255, 190, 40, 0.45); }
+.pull-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
 
-/* ---------------- SCREEN 1: OVER-THE-TOP SEQUENCE ---------------- */
+/* ---------------- SCREEN 1: OVERDRIVE ---------------- */
 .draw-screen {
   justify-content: center;
-  gap: 20px;
+  gap: 18px;
   text-align: center;
 }
 
 .phase-badge {
   font-family: "Barlow Condensed", "Do Hyeon", sans-serif;
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 6px 18px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.52);
-  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.56);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
   color: #fff;
   min-height: 36px;
 }
-.phase-badge.dud {
-  color: #9ba3b4;
-  border-color: rgba(155, 163, 180, 0.45);
-}
-.phase-badge.gold {
-  border-color: var(--gold);
-  color: var(--gold);
-  box-shadow: 0 0 24px rgba(255, 217, 102, 0.7);
-}
+.phase-badge.dud { color: #9ba3b4; border-color: rgba(155, 163, 180, 0.45); }
+.phase-badge.gold { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 26px rgba(255, 217, 102, 0.78); }
 .phase-badge.rainbow {
   background: linear-gradient(90deg, #ff2e55, #ffd966, #39ff9c, #2cf6ff, #b04cff);
   color: #0b0612;
   border-color: #fff;
-  box-shadow: 0 0 32px rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 34px rgba(255, 255, 255, 0.92);
 }
 .phase-badge.warning {
   background: #ff2e55;
   border-color: #fff;
   color: #fff;
-  animation: blinkFast 0.18s steps(2) infinite;
+  animation: blinkFast 0.14s steps(2) infinite;
 }
-@keyframes blinkFast { 50% { opacity: 0.25; } }
+@keyframes blinkFast { 50% { opacity: 0.2; } }
 
 .phase-headline {
   font-family: "Black Han Sans", "Do Hyeon", sans-serif;
-  font-size: clamp(34px, 10vw, 54px);
-  line-height: 1.08;
+  font-size: clamp(36px, 10.5vw, 56px);
+  line-height: 1.06;
   color: #fff;
-  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.75);
-  min-height: 58px;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85);
+  min-height: 60px;
   word-break: keep-all;
 }
-.phase-headline.pop {
-  animation: popIn 0.28s cubic-bezier(0.22, 1.5, 0.36, 1) forwards;
-}
+.phase-headline.pop { animation: popIn 0.24s cubic-bezier(0.22, 1.55, 0.36, 1) forwards; }
 @keyframes popIn {
-  0% { transform: scale(0.35); opacity: 0; }
+  0% { transform: scale(0.3); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
-.glitch {
-  animation: glitchJitter 0.12s steps(2) infinite;
-}
+.glitch { animation: glitchJitter 0.1s steps(2) infinite; }
 @keyframes glitchJitter {
-  0% { text-shadow: 4px 0 #ff2e55, -4px 0 #2cf6ff; transform: translate(0, 0); }
-  50% { text-shadow: -5px 0 #ff2e55, 5px 0 #2cf6ff; transform: translate(3px, -2px); }
-  100% { text-shadow: 3px 0 #ffd966, -3px 0 #b04cff; transform: translate(-3px, 2px); }
+  0% { text-shadow: 5px 0 #ff2e55, -5px 0 #2cf6ff; transform: translate(0, 0); }
+  50% { text-shadow: -6px 0 #ff2e55, 6px 0 #2cf6ff; transform: translate(4px, -2px); }
+  100% { text-shadow: 4px 0 #ffd966, -4px 0 #b04cff; transform: translate(-4px, 2px); }
 }
 
 /* Energy Orb */
 .orb-container {
   position: relative;
-  width: 224px;
-  height: 224px;
+  width: 220px;
+  height: 220px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -653,58 +675,88 @@ body {
   position: absolute;
   inset: -14px;
   border-radius: 50%;
-  border: 3px dashed rgba(255, 255, 255, 0.55);
-  animation: spinRing 2.6s linear infinite;
+  border: 3px dashed rgba(255, 255, 255, 0.6);
+  animation: spinRing 2.2s linear infinite;
 }
 .orb-ring.outer {
   inset: -36px;
-  border-width: 2.5px;
+  border-width: 3px;
   border-style: solid;
-  border-color: rgba(255, 217, 102, 0.65) transparent rgba(44, 246, 255, 0.65) transparent;
-  animation: spinRing 1.1s linear infinite reverse;
+  border-color: rgba(255, 217, 102, 0.72) transparent rgba(44, 246, 255, 0.72) transparent;
+  animation: spinRing 0.9s linear infinite reverse;
 }
 @keyframes spinRing {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 .orb {
-  width: 174px;
-  height: 174px;
+  width: 170px;
+  height: 170px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 32%, #d0d4dc, #5c6473 52%, #1d2029 90%);
   box-shadow: 0 0 24px rgba(130, 140, 160, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 .orb.gold {
   background: radial-gradient(circle at 35% 32%, #fffde6, #ffd966 40%, #d47a00 80%, #4d2200 100%);
-  box-shadow: 0 0 60px #ffd966, 0 0 130px rgba(255, 190, 40, 0.9), inset 0 0 36px #fff;
+  box-shadow: 0 0 65px #ffd966, 0 0 140px rgba(255, 190, 40, 0.95), inset 0 0 40px #fff;
   transform: scale(1.1);
 }
 .orb.rainbow {
   background: conic-gradient(from 0deg, #ff2e55, #ffd966, #39ff9c, #2cf6ff, #b04cff, #ff2e55);
-  box-shadow: 0 0 75px #fff, 0 0 150px rgba(176, 76, 255, 0.95), inset 0 0 44px #fff;
-  transform: scale(1.2);
-  animation: orbSpin 0.65s linear infinite;
+  box-shadow: 0 0 85px #fff, 0 0 165px rgba(176, 76, 255, 1), inset 0 0 46px #fff;
+  transform: scale(1.22);
+  animation: orbSpin 0.5s linear infinite;
 }
 @keyframes orbSpin {
-  from { transform: scale(1.2) rotate(0deg); }
-  to { transform: scale(1.2) rotate(360deg); }
+  from { transform: scale(1.22) rotate(0deg); }
+  to { transform: scale(1.22) rotate(360deg); }
 }
 .orb-text {
   font-family: "Black Han Sans", sans-serif;
   font-size: 52px;
   color: #fff;
-  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.8);
 }
-.orb.rainbow .orb-text {
-  animation: orbCounterSpin 0.65s linear infinite;
-}
+.orb.rainbow .orb-text { animation: orbCounterSpin 0.5s linear infinite; }
 @keyframes orbCounterSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(-360deg); }
+}
+
+/* 7-7-7 Pachinko Slot Fever Box */
+.slot-box {
+  display: none;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #2b1800, #0e0700);
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 48px rgba(255, 217, 102, 0.85), inset 0 0 24px rgba(255, 217, 102, 0.35);
+}
+.slot-box.show { display: flex; animation: popIn 0.25s ease forwards; }
+.reel {
+  width: 78px;
+  height: 102px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #1b0a28, #09030f);
+  border: 2.5px solid rgba(255, 217, 102, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Black Han Sans", "Barlow Condensed", sans-serif;
+  font-size: 62px;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 217, 102, 0.8);
+}
+.reel.locked {
+  background: linear-gradient(180deg, #ff2e55, #b8002b);
+  border-color: #fff;
+  color: #fff4b8;
+  box-shadow: 0 0 28px #ff2e55, 0 0 18px #ffd966 inset;
+  animation: popIn 0.18s cubic-bezier(0.2, 1.8, 0.3, 1);
 }
 
 /* Absurd Value Counter box */
@@ -713,106 +765,85 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 12px 26px;
+  padding: 12px 24px;
   border-radius: 16px;
-  background: rgba(0, 0, 0, 0.72);
-  border: 2px solid var(--gold);
-  box-shadow: 0 0 34px rgba(255, 217, 102, 0.55);
+  background: rgba(0, 0, 0, 0.78);
+  border: 2.5px solid var(--gold);
+  box-shadow: 0 0 38px rgba(255, 217, 102, 0.7);
 }
-.value-box.show { display: flex; animation: popIn 0.25s ease forwards; }
-.value-label {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--gold);
-  letter-spacing: 0.08em;
-}
+.value-box.show { display: flex; animation: popIn 0.22s ease forwards; }
+.value-label { font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: 0.08em; }
 .value-amount {
   font-family: "Barlow Condensed", "Black Han Sans", sans-serif;
-  font-size: 40px;
+  font-size: 38px;
   font-weight: 700;
   color: #fff;
-  text-shadow: 0 0 18px rgba(255, 217, 102, 0.85);
+  text-shadow: 0 0 20px rgba(255, 217, 102, 0.9);
 }
 
 .phase-sub {
   font-family: "Do Hyeon", "Pretendard", sans-serif;
   font-size: 21px;
-  color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
   min-height: 28px;
 }
 
-/* Triple-Tap Sealed Card */
+/* 5-Tap Rapid-Fire Sealed Card */
 .reveal-card-wrap {
   display: none;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 .reveal-card-wrap.show {
   display: flex;
-  animation: popIn 0.4s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+  animation: popIn 0.35s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
 }
-
-.seal-dots {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
+.seal-dots { display: flex; gap: 9px; align-items: center; }
 .seal-dot {
   width: 14px;
   height: 14px;
   border-radius: 50%;
   background: #ffd966;
-  box-shadow: 0 0 12px #ffd966;
-  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+  box-shadow: 0 0 14px #ffd966;
+  transition: transform 0.15s ease, background 0.15s ease;
 }
-.seal-dot.broken {
-  background: rgba(255, 255, 255, 0.2);
-  box-shadow: none;
-  transform: scale(0.7);
-}
+.seal-dot.broken { background: rgba(255, 255, 255, 0.2); box-shadow: none; transform: scale(0.65); }
 
 .sealed-card {
   position: relative;
-  width: 248px;
-  height: 344px;
+  width: 244px;
+  height: 338px;
   border-radius: 22px;
   background: linear-gradient(135deg, #ff2e55 0%, #ffd966 25%, #39ff9c 50%, #2cf6ff 75%, #b04cff 100%);
   padding: 5px;
-  box-shadow:
-    0 0 48px rgba(255, 217, 102, 0.95),
-    0 0 105px rgba(176, 76, 255, 0.75),
-    0 24px 60px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 54px rgba(255, 217, 102, 1), 0 0 115px rgba(176, 76, 255, 0.85), 0 24px 60px rgba(0, 0, 0, 0.72);
   cursor: pointer;
-  animation: sealedPulse 0.95s ease-in-out infinite;
-  transition: transform 0.1s ease;
+  animation: sealedPulse 0.8s ease-in-out infinite;
 }
-.sealed-card.hit-1 {
-  animation: sealedPulseFast 0.55s ease-in-out infinite;
-}
-.sealed-card.hit-2 {
-  animation: sealedPulseInsane 0.28s ease-in-out infinite;
-}
+.sealed-card.hit-1 { animation: sealedPulseFast 0.45s ease-in-out infinite; }
+.sealed-card.hit-2 { animation: sealedPulseInsane 0.24s ease-in-out infinite; }
+.sealed-card.hit-3 { animation: sealedPulseInsane 0.14s ease-in-out infinite; }
 @keyframes sealedPulse {
-  0%, 100% { transform: scale(1) rotate(-1deg); }
-  50% { transform: scale(1.04) rotate(1deg); }
+  0%, 100% { transform: scale(1) rotate(-1.2deg); }
+  50% { transform: scale(1.05) rotate(1.2deg); }
 }
 @keyframes sealedPulseFast {
-  0%, 100% { transform: scale(1.03) rotate(-2.5deg); }
-  50% { transform: scale(1.09) rotate(2.5deg); }
+  0%, 100% { transform: scale(1.03) rotate(-2.8deg); }
+  50% { transform: scale(1.1) rotate(2.8deg); }
 }
 @keyframes sealedPulseInsane {
-  0%, 100% { transform: scale(1.06) rotate(-4deg); }
-  50% { transform: scale(1.13) rotate(4deg); }
+  0%, 100% { transform: scale(1.07) rotate(-4.5deg); }
+  50% { transform: scale(1.15) rotate(4.5deg); }
 }
-.sealed-card:active { transform: scale(0.92); }
+.sealed-card:active { transform: scale(0.9); }
 
 .sealed-card-inner {
   width: 100%;
   height: 100%;
   border-radius: 17px;
-  background: radial-gradient(circle at 50% 42%, #33135c 0%, #0b0416 78%);
+  background: radial-gradient(circle at 50% 42%, #3d126e 0%, #0b0416 78%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -826,8 +857,8 @@ body {
   content: "";
   position: absolute;
   inset: -40%;
-  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.52) 50%, transparent 65%);
-  animation: foilSweep 1.1s linear infinite;
+  background: linear-gradient(115deg, transparent 34%, rgba(255,255,255,0.6) 50%, transparent 66%);
+  animation: foilSweep 0.9s linear infinite;
 }
 .card-crack {
   position: absolute;
@@ -836,52 +867,38 @@ body {
   height: 100%;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.12s ease;
   z-index: 4;
 }
 .card-crack.show { opacity: 1; }
-
 .sealed-badge {
   font-family: "Barlow Condensed", sans-serif;
   font-size: 20px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: var(--gold);
   border: 1.5px solid var(--gold);
   padding: 4px 14px;
   border-radius: 999px;
 }
-.sealed-star {
-  width: 86px;
-  height: 86px;
-  filter: drop-shadow(0 0 22px rgba(255, 217, 102, 0.95));
-}
-.sealed-title {
-  font-family: "Black Han Sans", sans-serif;
-  font-size: 32px;
-  color: #fff;
-  text-shadow: 0 0 22px rgba(255, 217, 102, 0.9);
-}
+.sealed-star { width: 86px; height: 86px; filter: drop-shadow(0 0 24px rgba(255, 217, 102, 1)); }
+.sealed-title { font-family: "Black Han Sans", sans-serif; font-size: 32px; color: #fff; text-shadow: 0 0 24px rgba(255, 217, 102, 0.95); }
 .tap-hint {
   font-family: "Do Hyeon", "Pretendard", sans-serif;
   font-size: 22px;
   color: #fff;
-  background: rgba(0, 0, 0, 0.52);
-  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  background: rgba(0, 0, 0, 0.62);
+  border: 2px solid rgba(255, 255, 255, 0.85);
   padding: 10px 22px;
   border-radius: 999px;
-  animation: hintBounce 0.75s ease-in-out infinite;
+  animation: hintBounce 0.55s ease-in-out infinite;
 }
 @keyframes hintBounce {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  50% { transform: translateY(-7px); }
 }
 
 /* ---------------- SCREEN 2: DEADPAN PUNCHLINE ---------------- */
-.result-screen {
-  justify-content: center;
-  gap: 28px;
-}
+.result-screen { justify-content: center; gap: 28px; }
 .plain-card {
   width: min(88vw, 330px);
   aspect-ratio: 3 / 4;
@@ -894,13 +911,10 @@ body {
   justify-content: center;
   padding: 28px 20px;
   opacity: 0;
-  transform: translateY(10px) scale(0.97);
+  transform: translateY(8px) scale(0.98);
   transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.result-screen.active .plain-card {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
+.result-screen.active .plain-card { opacity: 1; transform: translateY(0) scale(1); }
 .plain-message {
   font-family: "Pretendard", -apple-system, sans-serif;
   font-size: clamp(28px, 8vw, 36px);
@@ -923,13 +937,10 @@ body {
   font-weight: 600;
   cursor: pointer;
   opacity: 0;
-  transition: opacity 0.5s ease 1.2s, background 0.15s ease, transform 0.1s ease;
+  transition: opacity 0.5s ease 1.4s, background 0.15s ease, transform 0.1s ease;
 }
 .result-screen.active .replay-btn { opacity: 1; }
-.replay-btn:active {
-  background: rgba(0, 0, 0, 0.06);
-  transform: scale(0.96);
-}
+.replay-btn:active { background: rgba(0, 0, 0, 0.06); transform: scale(0.96); }
 
 @media (min-width: 640px) {
   .stage { max-width: 520px; }
@@ -944,8 +955,11 @@ body {
 <div id="warn-bottom" class="warning-bar bottom"></div>
 <div id="slash-beam" class="slash-beam"></div>
 
+<div id="door-left" class="blast-door left"><span class="door-text">초</span></div>
+<div id="door-right" class="blast-door right"><span class="door-text">월</span></div>
+
 <svg id="crack-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
-  <g stroke="rgba(255,255,255,0.92)" stroke-width="0.65" fill="none" stroke-linecap="round">
+  <g stroke="rgba(255,255,255,0.95)" stroke-width="0.7" fill="none" stroke-linecap="round">
     <path d="M50 48 L36 32 L22 28 L8 12"/>
     <path d="M50 48 L64 26 L79 18 L94 4"/>
     <path d="M50 48 L68 52 L88 64 L100 78"/>
@@ -959,6 +973,7 @@ body {
   </g>
 </svg>
 
+<div id="danmaku-layer"></div>
 <canvas id="fx-canvas"></canvas>
 <div id="flash" class="flash-overlay"></div>
 
@@ -981,13 +996,13 @@ body {
   <section id="screen-landing" class="screen active">
     <div class="ticker-wrap">
       <div class="ticker-track">
-        긴급 속보: 전 세계 단 1개 한정 크리스마스 오리파 OPEN · 당첨 확률 0.0000001% · 복권 1등보다 희귀 &nbsp;&nbsp;&nbsp; 긴급 속보: 전 세계 단 1개 한정 크리스마스 오리파 OPEN · 당첨 확률 0.0000001% · 복권 1등보다 희귀 &nbsp;&nbsp;&nbsp;
+        긴급 속보: 전 서버 단 1개 한정 크리스마스 신화 오리파 · 확률 0.000000001% · 복권 1등보다 8,400배 희귀 · 서버 폭발 주의 &nbsp;&nbsp;&nbsp; 긴급 속보: 전 서버 단 1개 한정 크리스마스 신화 오리파 · 확률 0.000000001% · 복권 1등보다 8,400배 희귀 · 서버 폭발 주의 &nbsp;&nbsp;&nbsp;
       </div>
     </div>
 
     <div class="hero-header">
-      <div class="hero-sub">WORLD EXCLUSIVE · 1 OF 1 DROP</div>
-      <h1 class="hero-title">크리스마스<br>전설 오리파</h1>
+      <div class="hero-sub">WORLD EXCLUSIVE · 1 OF 1 GOD DROP</div>
+      <h1 class="hero-title">크리스마스<br>신화 오리파</h1>
     </div>
 
     <div id="pack-tap" class="pack-wrap" role="button" tabindex="0" aria-label="오리파 뽑기">
@@ -999,37 +1014,25 @@ body {
           <div class="pack-q">?</div>
           <div class="pack-label">GOD PACK</div>
         </div>
-        <div class="pack-rarity-tag">SSR / UR / ??? 확정</div>
+        <div class="pack-rarity-tag">UR / LR / ??? 확정</div>
         <div class="pack-crimp bottom"></div>
       </div>
     </div>
 
     <div class="cta-wrap">
       <div class="odds-panel">
-        <div class="odds-cell">
-          <div class="odds-grade">N</div>
-          <div class="odds-val">0.0%</div>
-        </div>
-        <div class="odds-cell">
-          <div class="odds-grade">R</div>
-          <div class="odds-val">0.0%</div>
-        </div>
-        <div class="odds-cell">
-          <div class="odds-grade">SSR</div>
-          <div class="odds-val">0.0%</div>
-        </div>
-        <div class="odds-cell secret">
-          <div class="odds-grade">???</div>
-          <div class="odds-val">100%</div>
-        </div>
+        <div class="odds-cell"><div class="odds-grade">N</div><div class="odds-val">0.0%</div></div>
+        <div class="odds-cell"><div class="odds-grade">R</div><div class="odds-val">0.0%</div></div>
+        <div class="odds-cell"><div class="odds-grade">SSR</div><div class="odds-val">0.0%</div></div>
+        <div class="odds-cell secret"><div class="odds-grade">???</div><div class="odds-val">100%</div></div>
       </div>
 
       <button id="pull-btn" class="pull-btn" type="button">1회 무료 뽑기</button>
-      <div class="pull-note">소리를 최대로 켜고 뽑는 걸 추천해요</div>
+      <div class="pull-note">볼륨 키우고 보시면 효과가 100배입니다</div>
     </div>
   </section>
 
-  <!-- SCREEN 1: OVERDRIVE BUILDUP -->
+  <!-- SCREEN 1: OVERDRIVE -->
   <section id="screen-draw" class="screen draw-screen">
     <div id="phase-badge" class="phase-badge">SUMMONING</div>
     <div id="phase-headline" class="phase-headline">두근두근...</div>
@@ -1042,6 +1045,12 @@ body {
       </div>
     </div>
 
+    <div id="slot-box" class="slot-box">
+      <div id="reel-1" class="reel">0</div>
+      <div id="reel-2" class="reel">0</div>
+      <div id="reel-3" class="reel">0</div>
+    </div>
+
     <div id="value-box" class="value-box">
       <div class="value-label">예상 희소 가치</div>
       <div id="value-amount" class="value-amount">₩0</div>
@@ -1052,6 +1061,8 @@ body {
         <div id="dot-1" class="seal-dot"></div>
         <div id="dot-2" class="seal-dot"></div>
         <div id="dot-3" class="seal-dot"></div>
+        <div id="dot-4" class="seal-dot"></div>
+        <div id="dot-5" class="seal-dot"></div>
       </div>
       <div id="sealed-card" class="sealed-card" role="button" tabindex="0" aria-label="봉인 해제하기">
         <div class="sealed-card-inner">
@@ -1059,9 +1070,12 @@ body {
             <path d="M50 70 L28 45 L10 38 M50 70 L76 48 L96 22 M50 70 L32 102 L8 124" stroke="#fff" stroke-width="1.6" fill="none"/>
           </svg>
           <svg id="card-crack-2" class="card-crack" viewBox="0 0 100 140" preserveAspectRatio="none">
-            <path d="M50 70 L52 24 L42 0 M50 70 L84 86 L100 112 M50 70 L18 68 L0 54 M28 45 L38 20 M76 48 L64 88" stroke="#ffd966" stroke-width="2.1" fill="none"/>
+            <path d="M50 70 L52 24 L42 0 M50 70 L84 86 L100 112 M50 70 L18 68 L0 54 M28 45 L38 20 M76 48 L64 88" stroke="#ffd966" stroke-width="2.2" fill="none"/>
           </svg>
-          <div class="sealed-badge">0.0000001%</div>
+          <svg id="card-crack-3" class="card-crack" viewBox="0 0 100 140" preserveAspectRatio="none">
+            <path d="M0 0 L50 70 L100 0 M0 140 L50 70 L100 140 M50 0 L50 140" stroke="#ff2e55" stroke-width="2.5" fill="none"/>
+          </svg>
+          <div class="sealed-badge">0.000000001%</div>
           <svg class="sealed-star" viewBox="0 0 100 100" fill="none">
             <path d="M50 4 L61 36 L95 36 L67 56 L78 90 L50 70 L22 90 L33 56 L5 36 L39 36 Z" fill="url(#goldGrad)" stroke="#fff" stroke-width="2.5"/>
             <defs>
@@ -1075,7 +1089,7 @@ body {
           <div class="sealed-title">초월 신화</div>
         </div>
       </div>
-      <div id="tap-hint" class="tap-hint">3번 터치해서 봉인 해제 (3)</div>
+      <div id="tap-hint" class="tap-hint">연타해서 봉인 깨기! (5)</div>
     </div>
 
     <div id="phase-sub" class="phase-sub">기운을 모으는 중...</div>
@@ -1100,7 +1114,10 @@ body {
   const warnTop = $('warn-top');
   const warnBottom = $('warn-bottom');
   const slashBeam = $('slash-beam');
+  const doorLeft = $('door-left');
+  const doorRight = $('door-right');
   const crackOverlay = $('crack-overlay');
+  const danmakuLayer = $('danmaku-layer');
   const flash = $('flash');
   const shakeRoot = $('shake-root');
 
@@ -1114,6 +1131,8 @@ body {
   const orbContainer = $('orb-container');
   const orb = $('orb');
   const orbText = $('orb-text');
+  const slotBox = $('slot-box');
+  const reels = [$('reel-1'), $('reel-2'), $('reel-3')];
   const valueBox = $('value-box');
   const valueAmount = $('value-amount');
 
@@ -1121,8 +1140,9 @@ body {
   const sealedCard = $('sealed-card');
   const cardCrack1 = $('card-crack-1');
   const cardCrack2 = $('card-crack-2');
+  const cardCrack3 = $('card-crack-3');
   const tapHint = $('tap-hint');
-  const dots = [$('dot-1'), $('dot-2'), $('dot-3')];
+  const dots = [$('dot-1'), $('dot-2'), $('dot-3'), $('dot-4'), $('dot-5')];
 
   const pullBtn = $('pull-btn');
   const packTap = $('pack-tap');
@@ -1134,18 +1154,17 @@ body {
   let muted = false;
   let audioCtx = null;
   let running = false;
-  let sealTapsLeft = 3;
+  let sealTapsLeft = 5;
   let timers = [];
   let intervals = [];
+  let confettiStorm = false;
 
   function ensureAudio() {
     if (muted) return null;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     if (!audioCtx) audioCtx = new AC();
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
     return audioCtx;
   }
 
@@ -1157,63 +1176,56 @@ body {
     const gain = ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now);
-    if (endFreq !== null) {
-      osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
-    }
+    if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.012);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start(now);
     osc.stop(now + dur + 0.02);
   }
-
   function chord(freqs, dur, type = 'triangle', vol = 0.08, delay = 0) {
-    freqs.forEach((f, i) => tone(f, dur, type, vol, null, delay + i * 0.025));
+    freqs.forEach((f, i) => tone(f, dur, type, vol, null, delay + i * 0.02));
   }
 
   function playDud() {
-    tone(293.66, 0.22, 'sawtooth', 0.07, 260, 0);
-    tone(246.94, 0.42, 'sawtooth', 0.07, 175, 0.18);
+    tone(293.66, 0.22, 'sawtooth', 0.07, 250, 0);
+    tone(220, 0.45, 'sawtooth', 0.07, 150, 0.18);
   }
   function playGlassBreak() {
-    for (let i = 0; i < 6; i++) {
-      tone(1400 + Math.random() * 1900, 0.09, 'square', 0.06, 400, i * 0.025);
-    }
-    tone(110, 0.4, 'sawtooth', 0.15, 42, 0);
+    for (let i = 0; i < 8; i++) tone(1300 + Math.random() * 2100, 0.08, 'square', 0.06, 360, i * 0.02);
+    tone(100, 0.45, 'sawtooth', 0.16, 38, 0);
   }
-  function playUpgradeGold() {
-    tone(523.25, 0.22, 'triangle', 0.14, null, 0);
-    tone(659.25, 0.22, 'triangle', 0.14, null, 0.07);
-    tone(783.99, 0.4, 'triangle', 0.16, null, 0.14);
-    tone(1046.5, 0.6, 'sine', 0.16, null, 0.21);
+  function playDoorSlam() {
+    tone(95, 0.35, 'sawtooth', 0.2, 32, 0);
+    tone(180, 0.18, 'square', 0.12, 60, 0.02);
   }
-  function playRouletteTick(step) {
-    tone(420 + step * 55, 0.06, 'square', 0.06);
+  function playSlotLock(idx) {
+    const f = [659.25, 783.99, 1046.5][idx];
+    tone(120, 0.18, 'sawtooth', 0.15, 50, 0);
+    chord([f, f * 1.25], 0.35, 'triangle', 0.12, 0.02);
   }
-  function playUpgradeRainbow() {
-    chord([523.25, 659.25, 783.99, 1046.5], 0.55, 'sawtooth', 0.05, 0);
-    tone(240, 0.85, 'sawtooth', 0.07, 1480, 0.02);
-    chord([659.25, 830.61, 987.77, 1318.5], 0.7, 'triangle', 0.08, 0.22);
+  function playFeverFanfare() {
+    const seq = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0];
+    seq.forEach((n, i) => tone(n, 0.35 + i * 0.05, 'triangle', 0.13, null, i * 0.048));
+    chord([523.25, 659.25, 783.99, 1046.5], 0.9, 'sawtooth', 0.045, 0.28);
   }
   function playAlarm() {
-    for (let i = 0; i < 4; i++) {
-      tone(980, 0.12, 'square', 0.06, 560, i * 0.19);
-    }
+    for (let i = 0; i < 5; i++) tone(1040, 0.11, 'square', 0.065, 540, i * 0.15);
   }
-  function playFanfare() {
-    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0];
-    notes.forEach((n, i) => tone(n, 0.35 + i * 0.06, 'triangle', 0.13, null, i * 0.055));
+  function playSealHit(stage) {
+    const base = 520 + stage * 180;
+    tone(120 + stage * 15, 0.22, 'sawtooth', 0.16, 40, 0);
+    chord([base, base * 1.25, base * 1.5], 0.3, 'triangle', 0.11, 0.02);
   }
-  function playSealHit(n) {
-    const base = n === 1 ? 620 : n === 2 ? 920 : 1280;
-    tone(130, 0.22, 'sawtooth', 0.16, 45, 0);
-    chord([base, base * 1.25, base * 1.5], 0.35, 'triangle', 0.11, 0.03);
+  function playFinalBoom() {
+    tone(160, 0.95, 'sawtooth', 0.19, 32, 0);
+    chord([523.25, 659.25, 783.99, 1046.5, 1567.98], 0.9, 'triangle', 0.11, 0.04);
   }
   function playDeadpanPop() {
-    tone(523.25, 0.14, 'sine', 0.085, 523.25, 0.06);
-    tone(392.0, 0.2, 'sine', 0.07, 392.0, 0.18);
+    tone(523.25, 0.13, 'sine', 0.08, 523.25, 0.05);
+    tone(392.0, 0.2, 'sine', 0.07, 392.0, 0.17);
   }
 
   function vibrate(pattern) {
@@ -1226,16 +1238,15 @@ body {
     muted = !muted;
     soundIconOn.style.display = muted ? 'none' : 'block';
     soundIconOff.style.display = muted ? 'block' : 'none';
-    if (!muted) {
-      ensureAudio();
-      tone(660, 0.1, 'sine', 0.08);
-    }
+    if (!muted) { ensureAudio(); tone(660, 0.1, 'sine', 0.08); }
   });
 
-  /* ---------- Canvas Particle Engine ---------- */
+  /* ---------- Canvas FX Engine (Particles + Shockwaves + Lightning) ---------- */
   const canvas = $('fx-canvas');
   const ctx2d = canvas.getContext('2d');
   let particles = [];
+  let shockwaves = [];
+  let bolts = [];
 
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1251,54 +1262,140 @@ body {
     const cy = window.innerHeight * originY;
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = (2.5 + Math.random() * 8.5) * power;
+      const speed = (2.5 + Math.random() * 9.5) * power;
       particles.push({
-        x: cx,
-        y: cy,
+        x: cx, y: cy,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 2.4 * power,
-        size: 3 + Math.random() * 6.5,
+        vy: Math.sin(angle) * speed - 2.6 * power,
+        size: 3.5 + Math.random() * 7,
         color: palette[Math.floor(Math.random() * palette.length)],
         life: 1,
         decay: 0.008 + Math.random() * 0.015,
         rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.28,
+        vrot: (Math.random() - 0.5) * 0.3,
         shape: Math.random() > 0.35 ? 'rect' : 'circle'
       });
     }
   }
 
-  function renderParticles() {
+  function shockwave(color = '#fff', maxR = 420) {
+    shockwaves.push({
+      x: window.innerWidth / 2,
+      y: window.innerHeight * 0.48,
+      r: 20,
+      maxR,
+      color,
+      life: 1
+    });
+  }
+
+  function spawnLightning(color = '#fff') {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    let x = w * (0.15 + Math.random() * 0.7);
+    let y = 0;
+    const pts = [{ x, y }];
+    for (let i = 0; i < 8; i++) {
+      x += (Math.random() - 0.5) * 95;
+      y += h / 8;
+      pts.push({ x, y });
+    }
+    bolts.push({ pts, color, life: 1 });
+  }
+
+  function renderFX() {
     ctx2d.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    if (confettiStorm && Math.random() < 0.75) {
+      const colors = ['#ff2e55', '#ffd966', '#39ff9c', '#2cf6ff', '#b04cff', '#ffffff'];
+      particles.push({
+        x: Math.random() * window.innerWidth,
+        y: -12,
+        vx: (Math.random() - 0.5) * 3.5,
+        vy: 3.5 + Math.random() * 4.5,
+        size: 4 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1,
+        decay: 0.008,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.25,
+        shape: 'rect'
+      });
+    }
+
+    for (let i = shockwaves.length - 1; i >= 0; i--) {
+      const s = shockwaves[i];
+      s.r += (s.maxR - s.r) * 0.14 + 8;
+      s.life -= 0.045;
+      if (s.life <= 0) { shockwaves.splice(i, 1); continue; }
+      ctx2d.save();
+      ctx2d.globalAlpha = s.life;
+      ctx2d.strokeStyle = s.color;
+      ctx2d.lineWidth = 8 * s.life;
+      ctx2d.beginPath();
+      ctx2d.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx2d.stroke();
+      ctx2d.restore();
+    }
+
+    for (let i = bolts.length - 1; i >= 0; i--) {
+      const b = bolts[i];
+      b.life -= 0.08;
+      if (b.life <= 0) { bolts.splice(i, 1); continue; }
+      ctx2d.save();
+      ctx2d.globalAlpha = b.life;
+      ctx2d.strokeStyle = b.color;
+      ctx2d.shadowColor = '#ffd966';
+      ctx2d.shadowBlur = 18;
+      ctx2d.lineWidth = 5 * b.life;
+      ctx2d.beginPath();
+      b.pts.forEach((pt, idx) => idx === 0 ? ctx2d.moveTo(pt.x, pt.y) : ctx2d.lineTo(pt.x, pt.y));
+      ctx2d.stroke();
+      ctx2d.restore();
+    }
+
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.16;
+      p.vy += 0.15;
       p.vx *= 0.99;
       p.rot += p.vrot;
       p.life -= p.decay;
-      if (p.life <= 0) {
-        particles.splice(i, 1);
-        continue;
-      }
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
       ctx2d.save();
       ctx2d.globalAlpha = Math.max(0, p.life);
       ctx2d.translate(p.x, p.y);
       ctx2d.rotate(p.rot);
       ctx2d.fillStyle = p.color;
-      if (p.shape === 'rect') {
-        ctx2d.fillRect(-p.size, -p.size * 0.45, p.size * 2, p.size * 0.9);
-      } else {
-        ctx2d.beginPath();
-        ctx2d.arc(0, 0, p.size * 0.7, 0, Math.PI * 2);
-        ctx2d.fill();
-      }
+      if (p.shape === 'rect') ctx2d.fillRect(-p.size, -p.size * 0.45, p.size * 2, p.size * 0.9);
+      else { ctx2d.beginPath(); ctx2d.arc(0, 0, p.size * 0.7, 0, Math.PI * 2); ctx2d.fill(); }
       ctx2d.restore();
     }
-    requestAnimationFrame(renderParticles);
+    requestAnimationFrame(renderFX);
   }
-  renderParticles();
+  renderFX();
+
+  /* ---------- Danmaku Chat Storm ---------- */
+  const hypeLines = [
+    '와 미쳤다!!!', '헐 이거 진짜 뜸???', '캡처해 빨리!!', '전 서버 1등 ㄷㄷ',
+    '이거 확률 실화냐', '운영자 나와라', '소름 돋음', '오늘 운 다 썼네',
+    '역대급 잭팟', '777 미쳤다', '신화 등급???', '손 떨린다'
+  ];
+  function fireDanmaku(count = 10) {
+    for (let i = 0; i < count; i++) {
+      later(() => {
+        const el = document.createElement('div');
+        const r = Math.random();
+        el.className = 'danmaku-item' + (r > 0.65 ? ' rainbow' : r > 0.3 ? ' gold' : '');
+        el.textContent = hypeLines[Math.floor(Math.random() * hypeLines.length)];
+        el.style.top = (8 + Math.random() * 82) + '%';
+        el.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+        danmakuLayer.appendChild(el);
+        later(() => el.remove(), 3200);
+      }, i * 160);
+    }
+  }
 
   /* ---------- Helpers ---------- */
   function later(fn, ms) {
@@ -1321,15 +1418,12 @@ body {
     [screenLanding, screenDraw, screenResult].forEach((s) => s.classList.remove('active'));
     el.classList.add('active');
   }
-  function triggerFlash(holdMs = 80, kind = '') {
+  function triggerFlash(holdMs = 70, kind = '') {
     flash.className = 'flash-overlay';
     if (kind) flash.classList.add(kind);
     void flash.offsetWidth;
     flash.classList.add('on');
-    later(() => {
-      flash.classList.remove('on');
-      flash.classList.add('fade');
-    }, holdMs);
+    later(() => { flash.classList.remove('on'); flash.classList.add('fade'); }, holdMs);
   }
   function fireSlash() {
     slashBeam.classList.remove('fire');
@@ -1348,26 +1442,34 @@ body {
     if (level) shakeRoot.classList.add(`shake-${level}`);
   }
 
-  /* ---------- Main Overdrive Gacha Sequence ---------- */
+  /* ---------- Main Overdrive Sequence ---------- */
   function startDraw() {
     if (running) return;
     running = true;
-    sealTapsLeft = 3;
+    sealTapsLeft = 5;
+    confettiStorm = false;
     ensureAudio();
     clearAllTimers();
     particles = [];
+    shockwaves = [];
+    bolts = [];
+    danmakuLayer.innerHTML = '';
 
-    // Reset all UI
     revealCardWrap.classList.remove('show');
+    slotBox.classList.remove('show');
     valueBox.classList.remove('show');
     crackOverlay.classList.remove('show');
     warnTop.classList.remove('show');
     warnBottom.classList.remove('show');
+    doorLeft.classList.remove('closed');
+    doorRight.classList.remove('closed');
     cardCrack1.classList.remove('show');
     cardCrack2.classList.remove('show');
+    cardCrack3.classList.remove('show');
     sealedCard.className = 'sealed-card';
     dots.forEach((d) => d.classList.remove('broken'));
-    tapHint.textContent = '3번 터치해서 봉인 해제 (3)';
+    reels.forEach((r) => { r.className = 'reel'; r.textContent = '0'; });
+    tapHint.textContent = '연타해서 봉인 깨기! (5)';
     soundBtn.classList.remove('calm');
 
     orbContainer.style.display = 'flex';
@@ -1384,17 +1486,19 @@ body {
     playDud();
     vibrate(40);
 
-    // 1.1s: GLASS SHATTER + SLASH -> GOLD SSR FAKE-OUT!
+    // 1.1s: FAKE-OUT #1 — Glass Shatter + Slash -> Gold SSR
     later(() => {
       fireSlash();
       crackOverlay.classList.add('show');
+      shockwave('#ffd966', 460);
+      spawnLightning('#ffffff');
       triggerFlash(90, 'gold');
       playGlassBreak();
       setShake('lg');
       vibrate([90, 30, 120]);
       setHeadline('잠깐!! 깨졌다!!');
       phaseSub.textContent = '아니 이게 뭐야?!';
-      burst(55, ['#ffffff', '#ffd966', '#fff5cc'], 1.25);
+      burst(60, ['#fff', '#ffd966'], 1.3);
 
       later(() => {
         crackOverlay.classList.remove('show');
@@ -1405,159 +1509,202 @@ body {
         phaseBadge.className = 'phase-badge gold';
         phaseBadge.textContent = 'PROMOTION';
         setHeadline('황금 승격!! SSR!!');
-        phaseSub.textContent = '대박!! 금빛 기운 폭발!!';
-        playUpgradeGold();
-        burst(65, ['#ffd966', '#ff9d2e', '#fff'], 1.3);
-      }, 420);
-    }, 1150);
+        phaseSub.textContent = '금빛 기운 대폭발!!';
+        burst(70, ['#ffd966', '#ff9d2e', '#fff'], 1.35);
+      }, 380);
+    }, 1100);
 
-    // 2.65s: RARITY ROULETTE OVERDRIVE
+    // 2.45s: FAKE-OUT #2 — Heavy Gold Blast Doors Slam Shut!
     later(() => {
-      const grades = ['SR', 'SSR', 'UR', 'LR', 'SSR+', 'UR+', 'MYTHIC', '???'];
-      let idx = 0;
+      doorLeft.classList.add('closed');
+      doorRight.classList.add('closed');
+      playDoorSlam();
       setShake('lg');
-      phaseBadge.className = 'phase-badge rainbow';
-      phaseBadge.textContent = 'OVERDRIVE';
-      setHeadline('등급 폭주 중!!');
-      phaseSub.textContent = '멈추질 않아요!!';
-      const rouletteId = every(() => {
-        orbText.textContent = grades[idx % grades.length];
-        playRouletteTick(idx);
-        idx++;
-        if (idx > 14) {
-          clearInterval(rouletteId);
-          orbText.textContent = 'UR';
-        }
-      }, 90);
-    }, 2750);
+      vibrate([120, 40, 140]);
+      triggerFlash(70, 'gold');
+    }, 2450);
 
-    // 4.15s: RAINBOW EXPLOSION!
+    // 3.15s: Doors Rip Open -> 7-7-7 PACHINKO SLOT FEVER!
     later(() => {
+      doorLeft.classList.remove('closed');
+      doorRight.classList.remove('closed');
       fireSlash();
       triggerFlash(120);
+      shockwave('#fff', 520);
+      spawnLightning('#2cf6ff');
+      spawnLightning('#ffd966');
       bgAura.className = 'bg-aura tier-rainbow';
       sunburst.className = 'sunburst insane';
-      orb.className = 'orb rainbow';
-      orbText.textContent = '???';
+      orbContainer.style.display = 'none';
+      slotBox.classList.add('show');
       phaseBadge.className = 'phase-badge rainbow';
-      phaseBadge.textContent = 'WORLD FIRST';
-      setHeadline('전 서버 최초!!');
-      phaseSub.textContent = '레인보우 시크릿 확정!!';
-      setShake('xl');
-      playUpgradeRainbow();
-      vibrate([120, 35, 120, 35, 180]);
-      burst(95, ['#ff2e55', '#ffd966', '#39ff9c', '#2cf6ff', '#b04cff', '#fff'], 1.55);
-    }, 4150);
+      phaseBadge.textContent = 'JACKPOT FEVER';
+      setHeadline('7-7-7 도전!!');
+      phaseSub.textContent = '설마... 이거 뜨는 거?!';
+      confettiStorm = true;
+      fireDanmaku(16);
 
-    // 5.55s: PITCH BLACK TENSION PAUSE (0.45s) -> SYSTEM ERROR + ABSURD VALUE COUNTER
+      const spinId = every(() => {
+        reels.forEach((r) => {
+          if (!r.classList.contains('locked')) r.textContent = Math.floor(Math.random() * 10);
+        });
+        tone(340 + Math.random() * 380, 0.05, 'square', 0.05);
+      }, 65);
+
+      later(() => {
+        reels[0].classList.add('locked'); reels[0].textContent = '7';
+        playSlotLock(0); shockwave('#ff2e55', 320); vibrate(70);
+        burst(45, ['#ffd966', '#ff2e55', '#fff'], 1.2);
+      }, 680);
+      later(() => {
+        reels[1].classList.add('locked'); reels[1].textContent = '7';
+        playSlotLock(1); shockwave('#2cf6ff', 380); vibrate(80);
+        burst(55, ['#ffd966', '#2cf6ff', '#fff'], 1.3);
+      }, 1260);
+      later(() => {
+        clearInterval(spinId);
+        reels[2].classList.add('locked'); reels[2].textContent = '7';
+        playSlotLock(2);
+        playFeverFanfare();
+        triggerFlash(180);
+        shockwave('#fff', 620);
+        spawnLightning('#ff2e55');
+        spawnLightning('#ffd966');
+        spawnLightning('#39ff9c');
+        bgAura.className = 'bg-aura tier-strobe';
+        setShake('xl');
+        setHeadline('777 대폭발!!', true);
+        phaseSub.textContent = '전 서버 최초 잭팟 확정!!';
+        vibrate([140, 40, 140, 40, 220]);
+        burst(110, ['#ff2e55', '#ffd966', '#39ff9c', '#2cf6ff', '#b04cff', '#fff'], 1.65);
+      }, 1880);
+    }, 3150);
+
+    // 5.95s: Blackout Cut -> CRITICAL ERROR + Value Overflow
     later(() => {
+      slotBox.classList.remove('show');
       bgAura.className = 'bg-aura tier-black';
       sunburst.className = 'sunburst hidden';
-      orbContainer.style.display = 'none';
       phaseBadge.textContent = '';
       phaseHeadline.textContent = '';
       phaseSub.textContent = '';
       setShake(null);
-    }, 5550);
+      confettiStorm = false;
+    }, 5950);
 
     later(() => {
-      triggerFlash(80, 'red');
+      triggerFlash(90, 'red');
       bgAura.className = 'bg-aura tier-warning';
       warnTop.classList.add('show');
       warnBottom.classList.add('show');
       phaseBadge.className = 'phase-badge warning';
-      phaseBadge.textContent = 'CRITICAL ERROR';
-      setHeadline('확률 0.0000001%', true);
-      phaseSub.textContent = '시스템이 감당하지 못합니다!';
+      phaseBadge.textContent = 'SERVER MELTDOWN';
+      setHeadline('확률 0.000000001%', true);
+      phaseSub.textContent = '가치 계산 불가 · 오버플로우!';
       valueBox.classList.add('show');
       setShake('xl');
       playAlarm();
-      vibrate([100, 50, 100, 50, 100, 50, 140]);
+      vibrate([100, 45, 100, 45, 100, 45, 180]);
 
-      const fakeVals = ['₩10,000', '₩250,000', '₩1,980,000', '₩12,400,000', '₩99,999,999', '₩999,999,999', '측정 불가!!'];
+      const fakeVals = [
+        '₩10,000', '₩500,000', '₩4,200,000', '₩98,000,000',
+        '₩1,200,000,000', '₩999,999,999,999', '측정 불가!!'
+      ];
       let vi = 0;
       const valId = every(() => {
         valueAmount.textContent = fakeVals[vi];
-        tone(520 + vi * 130, 0.06, 'square', 0.06);
+        tone(480 + vi * 140, 0.055, 'square', 0.065);
+        spawnLightning(vi % 2 === 0 ? '#ffd966' : '#ff2e55');
         vi++;
         if (vi >= fakeVals.length) clearInterval(valId);
-      }, 170);
-      burst(75, ['#ff2e55', '#ffd966', '#fff'], 1.45);
-    }, 6050);
+      }, 175);
+      burst(90, ['#ff2e55', '#ffd966', '#fff'], 1.5);
+    }, 6400);
 
-    // 7.65s: TRIPLE-TAP FINAL SEAL CARD
+    // 8.15s: 5-TAP RAPID-FIRE SEAL CARD!
     later(() => {
-      triggerFlash(160);
       fireSlash();
+      triggerFlash(160);
       warnTop.classList.remove('show');
       warnBottom.classList.remove('show');
       valueBox.classList.remove('show');
-      bgAura.className = 'bg-aura tier-rainbow';
+      bgAura.className = 'bg-aura tier-strobe';
       sunburst.className = 'sunburst insane';
       setShake(null);
+      confettiStorm = true;
       phaseBadge.className = 'phase-badge rainbow';
       phaseBadge.textContent = 'FINAL SEAL';
       setHeadline('역대급 등장!!');
       phaseSub.textContent = '';
       revealCardWrap.classList.add('show');
-      playFanfare();
-      vibrate([140, 45, 200]);
-      burst(110, ['#ff2e55', '#ffd966', '#39ff9c', '#2cf6ff', '#b04cff', '#fff'], 1.65);
-    }, 7650);
+      playFeverFanfare();
+      fireDanmaku(12);
+      shockwave('#ffd966', 540);
+      vibrate([140, 40, 220]);
+    }, 8150);
   }
 
   function handleSealTap() {
     if (!revealCardWrap.classList.contains('show')) return;
     ensureAudio();
 
-    if (sealTapsLeft === 3) {
-      sealTapsLeft = 2;
-      dots[0].classList.add('broken');
-      cardCrack1.classList.add('show');
-      sealedCard.classList.add('hit-1');
-      tapHint.textContent = '한 번 더!! (2)';
-      setHeadline('봉인 1 균열!!');
-      triggerFlash(70, 'gold');
-      setShake('sm');
-      later(() => setShake(null), 220);
-      playSealHit(1);
-      vibrate([70, 30, 70]);
-      burst(45, ['#ffd966', '#fff', '#2cf6ff'], 1.25);
-      return;
-    }
+    if (sealTapsLeft > 1) {
+      const hitNum = 6 - sealTapsLeft; // 1..4
+      sealTapsLeft--;
+      dots[hitNum - 1].classList.add('broken');
+      if (hitNum >= 1) cardCrack1.classList.add('show');
+      if (hitNum >= 2) cardCrack2.classList.add('show');
+      if (hitNum >= 3) cardCrack3.classList.add('show');
+      sealedCard.className = 'sealed-card hit-' + Math.min(3, hitNum);
 
-    if (sealTapsLeft === 2) {
-      sealTapsLeft = 1;
-      dots[1].classList.add('broken');
-      cardCrack2.classList.add('show');
-      sealedCard.classList.add('hit-2');
-      tapHint.textContent = '마지막 한 방!! (1)';
-      setHeadline('빛이 새어 나온다!!', true);
+      const hints = [
+        '더 세게!! (4)',
+        '미쳤다 균열 폭발!! (3)',
+        '거의 다 왔다!! (2)',
+        '마지막 한 방!! (1)'
+      ];
+      const heads = [
+        '봉인 1 파열!!',
+        '빛이 터진다!!',
+        '한계 돌파!!',
+        '지금이야!!'
+      ];
+      tapHint.textContent = hints[hitNum - 1];
+      setHeadline(heads[hitNum - 1], hitNum >= 3);
       fireSlash();
-      triggerFlash(100);
-      setShake('lg');
-      later(() => setShake(null), 300);
-      playSealHit(2);
-      vibrate([110, 30, 140]);
-      burst(85, ['#ff2e55', '#ffd966', '#39ff9c', '#2cf6ff', '#b04cff', '#fff'], 1.55);
+      triggerFlash(65 + hitNum * 15, hitNum % 2 === 0 ? '' : 'gold');
+      shockwave('#fff', 300 + hitNum * 90);
+      spawnLightning('#ffd966');
+      setShake(hitNum >= 3 ? 'xl' : 'lg');
+      later(() => setShake(null), 210);
+      playSealHit(hitNum);
+      vibrate([70 + hitNum * 25, 25, 90]);
+      burst(45 + hitNum * 18, ['#ff2e55', '#ffd966', '#39ff9c', '#2cf6ff', '#b04cff', '#fff'], 1.2 + hitNum * 0.15);
       return;
     }
 
-    // Final Tap -> Maximum Explosion -> Deadpan Silence -> "메리크리스마스 ㅋ"
+    // FINAL 5th TAP -> ABSOLUTE BLINDING EXPLOSION -> DEAD SILENCE -> "메리크리스마스 ㅋ"
     sealTapsLeft = 0;
-    dots[2].classList.add('broken');
+    dots[4].classList.add('broken');
+    confettiStorm = false;
     revealCardWrap.classList.remove('show');
-    playSealHit(3);
+    playFinalBoom();
     fireSlash();
-    triggerFlash(320);
+    spawnLightning('#fff');
+    spawnLightning('#ffd966');
+    shockwave('#fff', 850);
+    triggerFlash(460);
     setShake('xl');
-    burst(160, ['#ff2e55', '#ffd966', '#39ff9c', '#2cf6ff', '#b04cff', '#fff'], 2.1, 0.5);
-    vibrate([180, 40, 220]);
+    burst(210, ['#ff2e55', '#ffd966', '#39ff9c', '#2cf6ff', '#b04cff', '#fff'], 2.4, 0.5);
+    vibrate([220, 40, 260]);
 
-    // Brief pure silence & calm cut
+    // Hard cut to absolute quiet calm
     later(() => {
       setShake(null);
       particles = [];
+      shockwaves = [];
+      bolts = [];
+      danmakuLayer.innerHTML = '';
       bgAura.className = 'bg-aura tier-calm';
       sunburst.className = 'sunburst hidden';
       warnTop.classList.remove('show');
@@ -1567,19 +1714,26 @@ body {
       showScreen(screenResult);
       playDeadpanPop();
       running = false;
-    }, 380);
+    }, 520);
   }
 
   function resetAll() {
     clearAllTimers();
     running = false;
-    sealTapsLeft = 3;
+    confettiStorm = false;
+    sealTapsLeft = 5;
     particles = [];
+    shockwaves = [];
+    bolts = [];
+    danmakuLayer.innerHTML = '';
     bgAura.className = 'bg-aura';
     sunburst.className = 'sunburst';
     warnTop.classList.remove('show');
     warnBottom.classList.remove('show');
+    doorLeft.classList.remove('closed');
+    doorRight.classList.remove('closed');
     crackOverlay.classList.remove('show');
+    slotBox.classList.remove('show');
     valueBox.classList.remove('show');
     soundBtn.classList.remove('calm');
     setShake(null);
@@ -1588,13 +1742,9 @@ body {
 
   pullBtn.addEventListener('click', startDraw);
   packTap.addEventListener('click', startDraw);
-  packTap.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') startDraw();
-  });
+  packTap.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') startDraw(); });
   sealedCard.addEventListener('click', handleSealTap);
-  sealedCard.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') handleSealTap();
-  });
+  sealedCard.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') handleSealTap(); });
   replayBtn.addEventListener('click', resetAll);
 })();
 </script>
