@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>2026 크리스마스 한정 오리파</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Black+Han+Sans&family=Do+Hyeon&display=swap" rel="stylesheet">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+/*
+ * Visual concept candidates:
+ * 1. Velvet jewelry ring box (deep forest green velvet, brass clasp)
+ * 2. Warm red paper envelope with wax seal (cream cardstock, crimson seal)
+ * 3. Midnight-black & electric-gold VIP online Oripa / gacha machine (obsidian ground,
+ *    blinding holographic rainbow foils, glass-shatter fake-outs, slot-machine escalation,
+ *    warning sirens, triple-seal tap break)
+ *
+ * Chosen: #3 pushed to absolute absurd maximum hype.
+ * Fake "N grade dud" -> screen crack shatter -> gold SSR -> rarity roulette overdrive ->
+ * system overload glitch -> absurd value counter ("측정 불가!!") -> 3-tap seal break ->
+ * blinding whiteout -> dead silence -> plain white card saying "메리크리스마스 ㅋ".
+ */
+
+:root {
+  --bg: #08070d;
+  --gold: #ffd966;
+  --gold-deep: #d4941c;
+  --crimson: #ff2e55;
+  --cyan: #2cf6ff;
+  --violet: #b04cff;
+  --emerald: #39ff9c;
+  --ink: #fffaf0;
+  --muted: rgba(255, 250, 240, 0.72);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+/* FX Canvas */
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Background radial aura */
+.bg-aura {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 200, 60, 0.22) 0%, rgba(176, 76, 255, 0.16) 34%, rgba(8, 7, 13, 0.96) 72%),
+    linear-gradient(180deg, #0b0816 0%, #050408 100%);
+  transition: background 0.35s ease, opacity 0.35s ease;
+}
+.bg-aura.tier-dud {
+  background: radial-gradient(circle at 50% 48%, #262a34 0%, #101218 55%, #07080b 100%);
+}
+.bg-aura.tier-black {
+  background: #000000;
+  filter: none;
+  animation: none;
+}
+.bg-aura.tier-blue {
+  background: radial-gradient(circle at 50% 45%, rgba(44, 246, 255, 0.45) 0%, rgba(20, 80, 220, 0.36) 35%, #040713 78%);
+}
+.bg-aura.tier-gold {
+  background: radial-gradient(circle at 50% 45%, rgba(255, 232, 120, 0.72) 0%, rgba(235, 130, 10, 0.48) 40%, #150b02 82%);
+}
+.bg-aura.tier-rainbow {
+  background: conic-gradient(from 0deg at 50% 50%, #ff2e55, #ffd966, #39ff9c, #2cf6ff, #b04cff, #ff2e55);
+  filter: blur(50px) saturate(1.55);
+  opacity: 0.82;
+  animation: auraSpin 2.2s linear infinite;
+}
+.bg-aura.tier-warning {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 20, 60, 0.82) 0%, rgba(110, 0, 24, 0.85) 52%, #080002 88%);
+  animation: warnPulse 0.35s ease-in-out infinite alternate;
+}
+@keyframes warnPulse {
+  from { filter: brightness(0.85); }
+  to { filter: brightness(1.3); }
+}
+.bg-aura.tier-calm {
+  background: #f6f4ef;
+  filter: none;
+  opacity: 1;
+  animation: none;
+}
+@keyframes auraSpin {
+  from { transform: scale(1.5) rotate(0deg); }
+  to { transform: scale(1.5) rotate(360deg); }
+}
+
+/* Rotating sun rays */
+.sunburst {
+  position: fixed;
+  left: 50%;
+  top: 46%;
+  width: 240vmax;
+  height: 240vmax;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 220, 105, 0.09) 0deg 8deg,
+    transparent 8deg 20deg
+  );
+  animation: spinSlow 22s linear infinite;
+  opacity: 0.9;
+  transition: opacity 0.25s ease;
+}
+.sunburst.fast {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.3) 0deg 5deg,
+    rgba(255, 217, 102, 0.18) 5deg 11deg,
+    transparent 11deg 18deg
+  );
+  animation: spinSlow 3.4s linear infinite;
+}
+.sunburst.insane {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 46, 85, 0.32) 0deg 4deg,
+    rgba(255, 217, 102, 0.32) 4deg 8deg,
+    rgba(44, 246, 255, 0.3) 8deg 12deg,
+    rgba(255, 255, 255, 0.35) 12deg 15deg,
+    transparent 15deg 18deg
+  );
+  animation: spinSlow 1.6s linear infinite;
+}
+.sunburst.hidden { opacity: 0; }
+@keyframes spinSlow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Glass shatter SVG overlay */
+#crack-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 28;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+#crack-overlay.show {
+  opacity: 1;
+}
+
+/* White / red flash overlay */
+.flash-overlay {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+  transition: opacity 0.08s ease;
+}
+.flash-overlay.red { background: #ff1744; }
+.flash-overlay.gold { background: #ffe484; }
+.flash-overlay.on { opacity: 1; }
+.flash-overlay.fade {
+  opacity: 0;
+  transition: opacity 0.75s ease;
+}
+
+/* Warning stripes */
+.warning-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 34px;
+  z-index: 32;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ff2e55 0px,
+    #ff2e55 18px,
+    #140409 18px,
+    #140409 36px
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+  animation: stripeMove 0.45s linear infinite;
+}
+.warning-bar.top { top: 0; }
+.warning-bar.bottom { bottom: 0; }
+.warning-bar.show { opacity: 1; }
+@keyframes stripeMove {
+  from { background-position: 0 0; }
+  to { background-position: 50.9px 0; }
+}
+
+/* Diagonal slash beam */
+.slash-beam {
+  position: fixed;
+  left: -30%;
+  top: 48%;
+  width: 160%;
+  height: 22px;
+  background: linear-gradient(90deg, transparent, #fff, #ffd966, #fff, transparent);
+  box-shadow: 0 0 38px #ffd966, 0 0 80px #fff;
+  transform: rotate(-18deg) scaleX(0);
+  opacity: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+.slash-beam.fire {
+  animation: slashAnim 0.42s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+}
+@keyframes slashAnim {
+  0% { transform: rotate(-18deg) scaleX(0) scaleY(1); opacity: 1; }
+  45% { transform: rotate(-18deg) scaleX(1) scaleY(2.8); opacity: 1; }
+  100% { transform: rotate(-18deg) scaleX(1.1) scaleY(0.1); opacity: 0; }
+}
+
+/* Sound toggle */
+.sound-btn {
+  position: fixed;
+  top: calc(14px + var(--safe-t));
+  right: 14px;
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 217, 102, 0.4);
+  background: rgba(12, 10, 20, 0.68);
+  backdrop-filter: blur(8px);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.sound-btn:active { transform: scale(0.92); }
+.sound-btn.calm {
+  background: rgba(0, 0, 0, 0.05);
+  color: #555;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+/* Shake classes */
+.shake-sm { animation: shakeSm 0.14s linear infinite; }
+.shake-lg { animation: shakeLg 0.1s linear infinite; }
+.shake-xl { animation: shakeXl 0.07s linear infinite; }
+@keyframes shakeSm {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-4px, 3px); }
+  50% { transform: translate(4px, -3px); }
+  75% { transform: translate(-3px, -4px); }
+}
+@keyframes shakeLg {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-8px, 6px) rotate(-1deg); }
+  40% { transform: translate(8px, -7px) rotate(1.1deg); }
+  60% { transform: translate(-9px, -5px) rotate(-0.9deg); }
+  80% { transform: translate(9px, 7px) rotate(1deg); }
+}
+@keyframes shakeXl {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-12px, 9px) scale(1.03) rotate(-1.6deg); }
+  50% { transform: translate(11px, -10px) scale(0.99) rotate(1.6deg); }
+  75% { transform: translate(-10px, -8px) scale(1.02) rotate(-1.2deg); }
+}
+
+/* App Shell */
+.stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(16px + var(--safe-t)) 20px calc(24px + var(--safe-b));
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(16px + var(--safe-t)) 20px calc(28px + var(--safe-b));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------------- SCREEN 0: LANDING ---------------- */
+.ticker-wrap {
+  width: calc(100% - 56px);
+  align-self: flex-start;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 217, 102, 0.5);
+  background: rgba(25, 10, 32, 0.85);
+  padding: 8px 14px;
+  min-width: 0;
+}
+.ticker-track {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  animation: tickerScroll 12s linear infinite;
+}
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.hero-header {
+  text-align: center;
+  margin-top: 6px;
+}
+.hero-sub {
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  text-shadow: 0 0 16px rgba(255, 217, 102, 0.75);
+  margin-bottom: 4px;
+}
+.hero-title {
+  font-family: "Black Han Sans", "Do Hyeon", sans-serif;
+  font-size: clamp(34px, 9.5vw, 48px);
+  line-height: 1.06;
+  font-weight: 400;
+  background: linear-gradient(180deg, #ffffff 0%, #ffe699 42%, #ff9d2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 20px rgba(255, 165, 30, 0.65));
+}
+
+.pack-wrap {
+  position: relative;
+  width: 212px;
+  height: 298px;
+  perspective: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.pack-glow {
+  position: absolute;
+  inset: -28px;
+  border-radius: 36px;
+  background: conic-gradient(from 0deg, #ff2e55, #ffd966, #39ff9c, #2cf6ff, #b04cff, #ff2e55);
+  filter: blur(28px);
+  opacity: 0.78;
+  animation: auraSpinSlow 3.8s linear infinite;
+}
+@keyframes auraSpinSlow {
+  from { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.08); }
+  to { transform: rotate(360deg) scale(1); }
+}
+
+.pack-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #2d1452 0%, #0f071c 45%, #471622 100%);
+  border: 2.5px solid rgba(255, 224, 130, 0.95);
+  box-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.78),
+    inset 0 0 32px rgba(255, 217, 102, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px;
+  overflow: hidden;
+  animation: packFloat 2.8s ease-in-out infinite;
+}
+@keyframes packFloat {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+.pack-card:active { transform: scale(0.95); }
+.pack-card::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.16) 44%,
+    rgba(255, 225, 130, 0.52) 50%,
+    rgba(44, 246, 255, 0.32) 55%,
+    transparent 66%
+  );
+  animation: foilSweep 2.1s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes foilSweep {
+  0% { transform: translateX(-55%) translateY(-10%); }
+  100% { transform: translateX(55%) translateY(10%); }
+}
+.pack-crimp {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 217, 102, 0.38) 0px,
+    rgba(255, 217, 102, 0.38) 3px,
+    rgba(0, 0, 0, 0.4) 3px,
+    rgba(0, 0, 0, 0.4) 6px
+  );
+}
+.pack-crimp.top { top: 0; }
+.pack-crimp.bottom { bottom: 0; }
+.pack-edition {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin-top: 6px;
+  z-index: 2;
+}
+.pack-center { text-align: center; z-index: 2; }
+.pack-q {
+  font-family: "Black Han Sans", sans-serif;
+  font-size: 88px;
+  line-height: 1;
+  background: linear-gradient(180deg, #fff 0%, #ffd966 55%, #ff2e55 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(255, 217, 102, 0.8));
+}
+.pack-label {
+  font-family: "Do Hyeon", sans-serif;
+  font-size: 20px;
+  color: #fff;
+  margin-top: 4px;
+}
+.pack-rarity-tag {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff2e55, #ffd966, #2cf6ff, #b04cff);
+  color: #0b0714;
+  margin-bottom: 6px;
+  z-index: 2;
+}
+
+.odds-panel {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.odds-cell {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.odds-cell.secret {
+  background: rgba(255, 217, 102, 0.18);
+  border-color: rgba(255, 217, 102, 0.85);
+  box-shadow: 0 0 18px rgba(255, 217, 102, 0.35);
+}
+.odds-grade {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.odds-cell.secret .odds-grade { color: var(--gold); }
+.odds-val {
+  font-family: "Barlow Condensed", "Pretendard", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 2px;
+}
+
+.cta-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.pull-btn {
+  position: relative;
+  width: 100%;
+  min-height: 62px;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  overflow: hidden;
+  font-family: "Black Han Sans", "Do Hyeon", sans-serif;
+  font-size: 27px;
+  letter-spacing: 0.03em;
+  color: #1c0f00;
+  background: linear-gradient(180deg, #fff5b8 0%, #ffd046 48%, #f09510 100%);
+  box-shadow:
+    0 8px 0 #945200,
+    0 18px 40px rgba(255, 190, 40, 0.65),
+    inset 0 2px 2px rgba(255, 255, 255, 0.9);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.pull-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.7) 50%, transparent 70%);
+  animation: foilSweep 1.8s ease-in-out infinite;
+}
+.pull-btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 3px 0 #945200, 0 6px 16px rgba(255, 190, 40, 0.45);
+}
+.pull-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------------- SCREEN 1: OVER-THE-TOP SEQUENCE ---------------- */
+.draw-screen {
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.phase-badge {
+  font-family: "Barlow Condensed", "Do Hyeon", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.52);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  min-height: 36px;
+}
+.phase-badge.dud {
+  color: #9ba3b4;
+  border-color: rgba(155, 163, 180, 0.45);
+}
+.phase-badge.gold {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 24px rgba(255, 217, 102, 0.7);
+}
+.phase-badge.rainbow {
+  background: linear-gradient(90deg, #ff2e55, #ffd966, #39ff9c, #2cf6ff, #b04cff);
+  color: #0b0612;
+  border-color: #fff;
+  box-shadow: 0 0 32px rgba(255, 255, 255, 0.85);
+}
+.phase-badge.warning {
+  background: #ff2e55;
+  border-color: #fff;
+  color: #fff;
+  animation: blinkFast 0.18s steps(2) infinite;
+}
+@keyframes blinkFast { 50% { opacity: 0.25; } }
+
+.phase-headline {
+  font-family: "Black Han Sans", "Do Hyeon", sans-serif;
+  font-size: clamp(34px, 10vw, 54px);
+  line-height: 1.08;
+  color: #fff;
+  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.75);
+  min-height: 58px;
+  word-break: keep-all;
+}
+.phase-headline.pop {
+  animation: popIn 0.28s cubic-bezier(0.22, 1.5, 0.36, 1) forwards;
+}
+@keyframes popIn {
+  0% { transform: scale(0.35); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.glitch {
+  animation: glitchJitter 0.12s steps(2) infinite;
+}
+@keyframes glitchJitter {
+  0% { text-shadow: 4px 0 #ff2e55, -4px 0 #2cf6ff; transform: translate(0, 0); }
+  50% { text-shadow: -5px 0 #ff2e55, 5px 0 #2cf6ff; transform: translate(3px, -2px); }
+  100% { text-shadow: 3px 0 #ffd966, -3px 0 #b04cff; transform: translate(-3px, 2px); }
+}
+
+/* Energy Orb */
+.orb-container {
+  position: relative;
+  width: 224px;
+  height: 224px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.orb-ring {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 3px dashed rgba(255, 255, 255, 0.55);
+  animation: spinRing 2.6s linear infinite;
+}
+.orb-ring.outer {
+  inset: -36px;
+  border-width: 2.5px;
+  border-style: solid;
+  border-color: rgba(255, 217, 102, 0.65) transparent rgba(44, 246, 255, 0.65) transparent;
+  animation: spinRing 1.1s linear infinite reverse;
+}
+@keyframes spinRing {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.orb {
+  width: 174px;
+  height: 174px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #d0d4dc, #5c6473 52%, #1d2029 90%);
+  box-shadow: 0 0 24px rgba(130, 140, 160, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.orb.gold {
+  background: radial-gradient(circle at 35% 32%, #fffde6, #ffd966 40%, #d47a00 80%, #4d2200 100%);
+  box-shadow: 0 0 60px #ffd966, 0 0 130px rgba(255, 190, 40, 0.9), inset 0 0 36px #fff;
+  transform: scale(1.1);
+}
+.orb.rainbow {
+  background: conic-gradient(from 0deg, #ff2e55, #ffd966, #39ff9c, #2cf6ff, #b04cff, #ff2e55);
+  box-shadow: 0 0 75px #fff, 0 0 150px rgba(176, 76, 255, 0.95), inset 0 0 44px #fff;
+  transform: scale(1.2);
+  animation: orbSpin 0.65s linear infinite;
+}
+@keyframes orbSpin {
+  from { transform: scale(1.2) rotate(0deg); }
+  to { transform: scale(1.2) rotate(360deg); }
+}
+.orb-text {
+  font-family: "Black Han Sans", sans-serif;
+  font-size: 52px;
+  color: #fff;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.75);
+}
+.orb.rainbow .orb-text {
+  animation: orbCounterSpin 0.65s linear infinite;
+}
+@keyframes orbCounterSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* Absurd Value Counter box */
+.value-box {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 26px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.72);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 34px rgba(255, 217, 102, 0.55);
+}
+.value-box.show { display: flex; animation: popIn 0.25s ease forwards; }
+.value-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+.value-amount {
+  font-family: "Barlow Condensed", "Black Han Sans", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(255, 217, 102, 0.85);
+}
+
+.phase-sub {
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 21px;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+  min-height: 28px;
+}
+
+/* Triple-Tap Sealed Card */
+.reveal-card-wrap {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.reveal-card-wrap.show {
+  display: flex;
+  animation: popIn 0.4s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+}
+
+.seal-dots {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.seal-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffd966;
+  box-shadow: 0 0 12px #ffd966;
+  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+.seal-dot.broken {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+  transform: scale(0.7);
+}
+
+.sealed-card {
+  position: relative;
+  width: 248px;
+  height: 344px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ff2e55 0%, #ffd966 25%, #39ff9c 50%, #2cf6ff 75%, #b04cff 100%);
+  padding: 5px;
+  box-shadow:
+    0 0 48px rgba(255, 217, 102, 0.95),
+    0 0 105px rgba(176, 76, 255, 0.75),
+    0 24px 60px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  animation: sealedPulse 0.95s ease-in-out infinite;
+  transition: transform 0.1s ease;
+}
+.sealed-card.hit-1 {
+  animation: sealedPulseFast 0.55s ease-in-out infinite;
+}
+.sealed-card.hit-2 {
+  animation: sealedPulseInsane 0.28s ease-in-out infinite;
+}
+@keyframes sealedPulse {
+  0%, 100% { transform: scale(1) rotate(-1deg); }
+  50% { transform: scale(1.04) rotate(1deg); }
+}
+@keyframes sealedPulseFast {
+  0%, 100% { transform: scale(1.03) rotate(-2.5deg); }
+  50% { transform: scale(1.09) rotate(2.5deg); }
+}
+@keyframes sealedPulseInsane {
+  0%, 100% { transform: scale(1.06) rotate(-4deg); }
+  50% { transform: scale(1.13) rotate(4deg); }
+}
+.sealed-card:active { transform: scale(0.92); }
+
+.sealed-card-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 17px;
+  background: radial-gradient(circle at 50% 42%, #33135c 0%, #0b0416 78%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+.sealed-card-inner::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.52) 50%, transparent 65%);
+  animation: foilSweep 1.1s linear infinite;
+}
+.card-crack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  z-index: 4;
+}
+.card-crack.show { opacity: 1; }
+
+.sealed-badge {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  border: 1.5px solid var(--gold);
+  padding: 4px 14px;
+  border-radius: 999px;
+}
+.sealed-star {
+  width: 86px;
+  height: 86px;
+  filter: drop-shadow(0 0 22px rgba(255, 217, 102, 0.95));
+}
+.sealed-title {
+  font-family: "Black Han Sans", sans-serif;
+  font-size: 32px;
+  color: #fff;
+  text-shadow: 0 0 22px rgba(255, 217, 102, 0.9);
+}
+.tap-hint {
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 22px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.52);
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  padding: 10px 22px;
+  border-radius: 999px;
+  animation: hintBounce 0.75s ease-in-out infinite;
+}
+@keyframes hintBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ---------------- SCREEN 2: DEADPAN PUNCHLINE ---------------- */
+.result-screen {
+  justify-content: center;
+  gap: 28px;
+}
+.plain-card {
+  width: min(88vw, 330px);
+  aspect-ratio: 3 / 4;
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e6e2da;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.result-screen.active .plain-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.plain-message {
+  font-family: "Pretendard", -apple-system, sans-serif;
+  font-size: clamp(28px, 8vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1c1c1c;
+  text-align: center;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+.replay-btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: transparent;
+  color: #5a5a5a;
+  font-family: "Pretendard", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.5s ease 1.2s, background 0.15s ease, transform 0.1s ease;
+}
+.result-screen.active .replay-btn { opacity: 1; }
+.replay-btn:active {
+  background: rgba(0, 0, 0, 0.06);
+  transform: scale(0.96);
+}
+
+@media (min-width: 640px) {
+  .stage { max-width: 520px; }
+}
+</style>
+</head>
+<body>
+
+<div id="bg-aura" class="bg-aura"></div>
+<div id="sunburst" class="sunburst"></div>
+<div id="warn-top" class="warning-bar top"></div>
+<div id="warn-bottom" class="warning-bar bottom"></div>
+<div id="slash-beam" class="slash-beam"></div>
+
+<svg id="crack-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <g stroke="rgba(255,255,255,0.92)" stroke-width="0.65" fill="none" stroke-linecap="round">
+    <path d="M50 48 L36 32 L22 28 L8 12"/>
+    <path d="M50 48 L64 26 L79 18 L94 4"/>
+    <path d="M50 48 L68 52 L88 64 L100 78"/>
+    <path d="M50 48 L34 62 L18 72 L2 90"/>
+    <path d="M50 48 L50 22 L44 6"/>
+    <path d="M50 48 L48 76 L58 98"/>
+    <path d="M36 32 L42 18"/>
+    <path d="M64 26 L74 36"/>
+    <path d="M34 62 L24 52"/>
+    <path d="M68 52 L60 72"/>
+  </g>
+</svg>
+
+<canvas id="fx-canvas"></canvas>
+<div id="flash" class="flash-overlay"></div>
+
+<button id="sound-btn" class="sound-btn" type="button" aria-label="소리 켜기/끄기">
+  <svg id="sound-icon-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+  </svg>
+  <svg id="sound-icon-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+    <line x1="23" y1="9" x2="17" y2="15"></line>
+    <line x1="17" y1="9" x2="23" y2="15"></line>
+  </svg>
+</button>
+
+<div id="shake-root" class="stage">
+
+  <!-- SCREEN 0: LANDING -->
+  <section id="screen-landing" class="screen active">
+    <div class="ticker-wrap">
+      <div class="ticker-track">
+        긴급 속보: 전 세계 단 1개 한정 크리스마스 오리파 OPEN · 당첨 확률 0.0000001% · 복권 1등보다 희귀 &nbsp;&nbsp;&nbsp; 긴급 속보: 전 세계 단 1개 한정 크리스마스 오리파 OPEN · 당첨 확률 0.0000001% · 복권 1등보다 희귀 &nbsp;&nbsp;&nbsp;
+      </div>
+    </div>
+
+    <div class="hero-header">
+      <div class="hero-sub">WORLD EXCLUSIVE · 1 OF 1 DROP</div>
+      <h1 class="hero-title">크리스마스<br>전설 오리파</h1>
+    </div>
+
+    <div id="pack-tap" class="pack-wrap" role="button" tabindex="0" aria-label="오리파 뽑기">
+      <div class="pack-glow"></div>
+      <div class="pack-card">
+        <div class="pack-crimp top"></div>
+        <div class="pack-edition">2026 MYTHIC · NO.001</div>
+        <div class="pack-center">
+          <div class="pack-q">?</div>
+          <div class="pack-label">GOD PACK</div>
+        </div>
+        <div class="pack-rarity-tag">SSR / UR / ??? 확정</div>
+        <div class="pack-crimp bottom"></div>
+      </div>
+    </div>
+
+    <div class="cta-wrap">
+      <div class="odds-panel">
+        <div class="odds-cell">
+          <div class="odds-grade">N</div>
+          <div class="odds-val">0.0%</div>
+        </div>
+        <div class="odds-cell">
+          <div class="odds-grade">R</div>
+          <div class="odds-val">0.0%</div>
+        </div>
+        <div class="odds-cell">
+          <div class="odds-grade">SSR</div>
+          <div class="odds-val">0.0%</div>
+        </div>
+        <div class="odds-cell secret">
+          <div class="odds-grade">???</div>
+          <div class="odds-val">100%</div>
+        </div>
+      </div>
+
+      <button id="pull-btn" class="pull-btn" type="button">1회 무료 뽑기</button>
+      <div class="pull-note">소리를 최대로 켜고 뽑는 걸 추천해요</div>
+    </div>
+  </section>
+
+  <!-- SCREEN 1: OVERDRIVE BUILDUP -->
+  <section id="screen-draw" class="screen draw-screen">
+    <div id="phase-badge" class="phase-badge">SUMMONING</div>
+    <div id="phase-headline" class="phase-headline">두근두근...</div>
+
+    <div id="orb-container" class="orb-container">
+      <div class="orb-ring outer"></div>
+      <div class="orb-ring"></div>
+      <div id="orb" class="orb">
+        <span id="orb-text" class="orb-text">?</span>
+      </div>
+    </div>
+
+    <div id="value-box" class="value-box">
+      <div class="value-label">예상 희소 가치</div>
+      <div id="value-amount" class="value-amount">₩0</div>
+    </div>
+
+    <div id="reveal-card-wrap" class="reveal-card-wrap">
+      <div class="seal-dots">
+        <div id="dot-1" class="seal-dot"></div>
+        <div id="dot-2" class="seal-dot"></div>
+        <div id="dot-3" class="seal-dot"></div>
+      </div>
+      <div id="sealed-card" class="sealed-card" role="button" tabindex="0" aria-label="봉인 해제하기">
+        <div class="sealed-card-inner">
+          <svg id="card-crack-1" class="card-crack" viewBox="0 0 100 140" preserveAspectRatio="none">
+            <path d="M50 70 L28 45 L10 38 M50 70 L76 48 L96 22 M50 70 L32 102 L8 124" stroke="#fff" stroke-width="1.6" fill="none"/>
+          </svg>
+          <svg id="card-crack-2" class="card-crack" viewBox="0 0 100 140" preserveAspectRatio="none">
+            <path d="M50 70 L52 24 L42 0 M50 70 L84 86 L100 112 M50 70 L18 68 L0 54 M28 45 L38 20 M76 48 L64 88" stroke="#ffd966" stroke-width="2.1" fill="none"/>
+          </svg>
+          <div class="sealed-badge">0.0000001%</div>
+          <svg class="sealed-star" viewBox="0 0 100 100" fill="none">
+            <path d="M50 4 L61 36 L95 36 L67 56 L78 90 L50 70 L22 90 L33 56 L5 36 L39 36 Z" fill="url(#goldGrad)" stroke="#fff" stroke-width="2.5"/>
+            <defs>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff8d6"/>
+                <stop offset="50%" stop-color="#ffd966"/>
+                <stop offset="100%" stop-color="#ff2e55"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="sealed-title">초월 신화</div>
+        </div>
+      </div>
+      <div id="tap-hint" class="tap-hint">3번 터치해서 봉인 해제 (3)</div>
+    </div>
+
+    <div id="phase-sub" class="phase-sub">기운을 모으는 중...</div>
+  </section>
+
+  <!-- SCREEN 2: DEADPAN RESULT -->
+  <section id="screen-result" class="screen result-screen">
+    <div class="plain-card">
+      <div class="plain-message">메리크리스마스 ㅋ</div>
+    </div>
+    <button id="replay-btn" class="replay-btn" type="button">처음부터 다시 뽑기</button>
+  </section>
+
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+
+  const bgAura = $('bg-aura');
+  const sunburst = $('sunburst');
+  const warnTop = $('warn-top');
+  const warnBottom = $('warn-bottom');
+  const slashBeam = $('slash-beam');
+  const crackOverlay = $('crack-overlay');
+  const flash = $('flash');
+  const shakeRoot = $('shake-root');
+
+  const screenLanding = $('screen-landing');
+  const screenDraw = $('screen-draw');
+  const screenResult = $('screen-result');
+
+  const phaseBadge = $('phase-badge');
+  const phaseHeadline = $('phase-headline');
+  const phaseSub = $('phase-sub');
+  const orbContainer = $('orb-container');
+  const orb = $('orb');
+  const orbText = $('orb-text');
+  const valueBox = $('value-box');
+  const valueAmount = $('value-amount');
+
+  const revealCardWrap = $('reveal-card-wrap');
+  const sealedCard = $('sealed-card');
+  const cardCrack1 = $('card-crack-1');
+  const cardCrack2 = $('card-crack-2');
+  const tapHint = $('tap-hint');
+  const dots = [$('dot-1'), $('dot-2'), $('dot-3')];
+
+  const pullBtn = $('pull-btn');
+  const packTap = $('pack-tap');
+  const replayBtn = $('replay-btn');
+  const soundBtn = $('sound-btn');
+  const soundIconOn = $('sound-icon-on');
+  const soundIconOff = $('sound-icon-off');
+
+  let muted = false;
+  let audioCtx = null;
+  let running = false;
+  let sealTapsLeft = 3;
+  let timers = [];
+  let intervals = [];
+
+  function ensureAudio() {
+    if (muted) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function tone(freq, dur, type = 'sine', vol = 0.14, endFreq = null, delay = 0) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (endFreq !== null) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
+    }
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+
+  function chord(freqs, dur, type = 'triangle', vol = 0.08, delay = 0) {
+    freqs.forEach((f, i) => tone(f, dur, type, vol, null, delay + i * 0.025));
+  }
+
+  function playDud() {
+    tone(293.66, 0.22, 'sawtooth', 0.07, 260, 0);
+    tone(246.94, 0.42, 'sawtooth', 0.07, 175, 0.18);
+  }
+  function playGlassBreak() {
+    for (let i = 0; i < 6; i++) {
+      tone(1400 + Math.random() * 1900, 0.09, 'square', 0.06, 400, i * 0.025);
+    }
+    tone(110, 0.4, 'sawtooth', 0.15, 42, 0);
+  }
+  function playUpgradeGold() {
+    tone(523.25, 0.22, 'triangle', 0.14, null, 0);
+    tone(659.25, 0.22, 'triangle', 0.14, null, 0.07);
+    tone(783.99, 0.4, 'triangle', 0.16, null, 0.14);
+    tone(1046.5, 0.6, 'sine', 0.16, null, 0.21);
+  }
+  function playRouletteTick(step) {
+    tone(420 + step * 55, 0.06, 'square', 0.06);
+  }
+  function playUpgradeRainbow() {
+    chord([523.25, 659.25, 783.99, 1046.5], 0.55, 'sawtooth', 0.05, 0);
+    tone(240, 0.85, 'sawtooth', 0.07, 1480, 0.02);
+    chord([659.25, 830.61, 987.77, 1318.5], 0.7, 'triangle', 0.08, 0.22);
+  }
+  function playAlarm() {
+    for (let i = 0; i < 4; i++) {
+      tone(980, 0.12, 'square', 0.06, 560, i * 0.19);
+    }
+  }
+  function playFanfare() {
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0];
+    notes.forEach((n, i) => tone(n, 0.35 + i * 0.06, 'triangle', 0.13, null, i * 0.055));
+  }
+  function playSealHit(n) {
+    const base = n === 1 ? 620 : n === 2 ? 920 : 1280;
+    tone(130, 0.22, 'sawtooth', 0.16, 45, 0);
+    chord([base, base * 1.25, base * 1.5], 0.35, 'triangle', 0.11, 0.03);
+  }
+  function playDeadpanPop() {
+    tone(523.25, 0.14, 'sine', 0.085, 523.25, 0.06);
+    tone(392.0, 0.2, 'sine', 0.07, 392.0, 0.18);
+  }
+
+  function vibrate(pattern) {
+    if (navigator.vibrate) {
+      try { navigator.vibrate(pattern); } catch (_) {}
+    }
+  }
+
+  soundBtn.addEventListener('click', () => {
+    muted = !muted;
+    soundIconOn.style.display = muted ? 'none' : 'block';
+    soundIconOff.style.display = muted ? 'block' : 'none';
+    if (!muted) {
+      ensureAudio();
+      tone(660, 0.1, 'sine', 0.08);
+    }
+  });
+
+  /* ---------- Canvas Particle Engine ---------- */
+  const canvas = $('fx-canvas');
+  const ctx2d = canvas.getContext('2d');
+  let particles = [];
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function burst(count, palette, power = 1, originY = 0.45) {
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight * originY;
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = (2.5 + Math.random() * 8.5) * power;
+      particles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 2.4 * power,
+        size: 3 + Math.random() * 6.5,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        life: 1,
+        decay: 0.008 + Math.random() * 0.015,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.28,
+        shape: Math.random() > 0.35 ? 'rect' : 'circle'
+      });
+    }
+  }
+
+  function renderParticles() {
+    ctx2d.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.16;
+      p.vx *= 0.99;
+      p.rot += p.vrot;
+      p.life -= p.decay;
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      ctx2d.save();
+      ctx2d.globalAlpha = Math.max(0, p.life);
+      ctx2d.translate(p.x, p.y);
+      ctx2d.rotate(p.rot);
+      ctx2d.fillStyle = p.color;
+      if (p.shape === 'rect') {
+        ctx2d.fillRect(-p.size, -p.size * 0.45, p.size * 2, p.size * 0.9);
+      } else {
+        ctx2d.beginPath();
+        ctx2d.arc(0, 0, p.size * 0.7, 0, Math.PI * 2);
+        ctx2d.fill();
+      }
+      ctx2d.restore();
+    }
+    requestAnimationFrame(renderParticles);
+  }
+  renderParticles();
+
+  /* ---------- Helpers ---------- */
+  function later(fn, ms) {
+    const id = setTimeout(fn, ms);
+    timers.push(id);
+    return id;
+  }
+  function every(fn, ms) {
+    const id = setInterval(fn, ms);
+    intervals.push(id);
+    return id;
+  }
+  function clearAllTimers() {
+    timers.forEach(clearTimeout);
+    intervals.forEach(clearInterval);
+    timers = [];
+    intervals = [];
+  }
+  function showScreen(el) {
+    [screenLanding, screenDraw, screenResult].forEach((s) => s.classList.remove('active'));
+    el.classList.add('active');
+  }
+  function triggerFlash(holdMs = 80, kind = '') {
+    flash.className = 'flash-overlay';
+    if (kind) flash.classList.add(kind);
+    void flash.offsetWidth;
+    flash.classList.add('on');
+    later(() => {
+      flash.classList.remove('on');
+      flash.classList.add('fade');
+    }, holdMs);
+  }
+  function fireSlash() {
+    slashBeam.classList.remove('fire');
+    void slashBeam.offsetWidth;
+    slashBeam.classList.add('fire');
+  }
+  function setHeadline(text, glitch = false) {
+    phaseHeadline.classList.remove('pop', 'glitch');
+    void phaseHeadline.offsetWidth;
+    phaseHeadline.textContent = text;
+    phaseHeadline.classList.add('pop');
+    if (glitch) phaseHeadline.classList.add('glitch');
+  }
+  function setShake(level) {
+    shakeRoot.classList.remove('shake-sm', 'shake-lg', 'shake-xl');
+    if (level) shakeRoot.classList.add(`shake-${level}`);
+  }
+
+  /* ---------- Main Overdrive Gacha Sequence ---------- */
+  function startDraw() {
+    if (running) return;
+    running = true;
+    sealTapsLeft = 3;
+    ensureAudio();
+    clearAllTimers();
+    particles = [];
+
+    // Reset all UI
+    revealCardWrap.classList.remove('show');
+    valueBox.classList.remove('show');
+    crackOverlay.classList.remove('show');
+    warnTop.classList.remove('show');
+    warnBottom.classList.remove('show');
+    cardCrack1.classList.remove('show');
+    cardCrack2.classList.remove('show');
+    sealedCard.className = 'sealed-card';
+    dots.forEach((d) => d.classList.remove('broken'));
+    tapHint.textContent = '3번 터치해서 봉인 해제 (3)';
+    soundBtn.classList.remove('calm');
+
+    orbContainer.style.display = 'flex';
+    orb.className = 'orb';
+    orbText.textContent = 'N';
+    phaseBadge.className = 'phase-badge dud';
+    phaseBadge.textContent = 'NORMAL';
+    phaseSub.textContent = '어... 꽝인가...?';
+    bgAura.className = 'bg-aura tier-dud';
+    sunburst.className = 'sunburst hidden';
+
+    showScreen(screenDraw);
+    setHeadline('어...?');
+    playDud();
+    vibrate(40);
+
+    // 1.1s: GLASS SHATTER + SLASH -> GOLD SSR FAKE-OUT!
+    later(() => {
+      fireSlash();
+      crackOverlay.classList.add('show');
+      triggerFlash(90, 'gold');
+      playGlassBreak();
+      setShake('lg');
+      vibrate([90, 30, 120]);
+      setHeadline('잠깐!! 깨졌다!!');
+      phaseSub.textContent = '아니 이게 뭐야?!';
+      burst(55, ['#ffffff', '#ffd966', '#fff5cc'], 1.25);
+
+      later(() => {
+        crackOverlay.classList.remove('show');
+        bgAura.className = 'bg-aura tier-gold';
+        sunburst.className = 'sunburst fast';
+        orb.className = 'orb gold';
+        orbText.textContent = 'SSR';
+        phaseBadge.className = 'phase-badge gold';
+        phaseBadge.textContent = 'PROMOTION';
+        setHeadline('황금 승격!! SSR!!');
+        phaseSub.textContent = '대박!! 금빛 기운 폭발!!';
+        playUpgradeGold();
+        burst(65, ['#ffd966', '#ff9d2e', '#fff'], 1.3);
+      }, 420);
+    }, 1150);
+
+    // 2.65s: RARITY ROULETTE OVERDRIVE
+    later(() => {
+      const grades = ['SR', 'SSR', 'UR', 'LR', 'SSR+', 'UR+', 'MYTHIC', '???'];
+      let idx = 0;
+      setShake('lg');
+      phaseBadge.className = 'phase-badge rainbow';
+      phaseBadge.textContent = 'OVERDRIVE';
+      setHeadline('등급 폭주 중!!');
+      phaseSub.textContent = '멈추질 않아요!!';
+      const rouletteId = every(() => {
+        orbText.textContent = grades[idx % grades.length];
+        playRouletteTick(idx);
+        idx++;
+        if (idx > 14) {
+          clearInterval(rouletteId);
+          orbText.textContent = 'UR';
+        }
+      }, 90);
+    }, 2750);
+
+    // 4.15s: RAINBOW EXPLOSION!
+    later(() => {
+      fireSlash();
+      triggerFlash(120);
+      bgAura.className = 'bg-aura tier-rainbow';
+      sunburst.className = 'sunburst insane';
+      orb.className = 'orb rainbow';
+      orbText.textContent = '???';
+      phaseBadge.className = 'phase-badge rainbow';
+      phaseBadge.textContent = 'WORLD FIRST';
+      setHeadline('전 서버 최초!!');
+      phaseSub.textContent = '레인보우 시크릿 확정!!';
+      setShake('xl');
+      playUpgradeRainbow();
+      vibrate([120, 35, 120, 35, 180]);
+      burst(95, ['#ff2e55', '#ffd966', '#39ff9c', '#2cf6ff', '#b04cff', '#fff'], 1.55);
+    }, 4150);
+
+    // 5.55s: PITCH BLACK TENSION PAUSE (0.45s) -> SYSTEM ERROR + ABSURD VALUE COUNTER
+    later(() => {
+      bgAura.className = 'bg-aura tier-black';
+      sunburst.className = 'sunburst hidden';
+      orbContainer.style.display = 'none';
+      phaseBadge.textContent = '';
+      phaseHeadline.textContent = '';
+      phaseSub.textContent = '';
+      setShake(null);
+    }, 5550);
+
+    later(() => {
+      triggerFlash(80, 'red');
+      bgAura.className = 'bg-aura tier-warning';
+      warnTop.classList.add('show');
+      warnBottom.classList.add('show');
+      phaseBadge.className = 'phase-badge warning';
+      phaseBadge.textContent = 'CRITICAL ERROR';
+      setHeadline('확률 0.0000001%', true);
+      phaseSub.textContent = '시스템이 감당하지 못합니다!';
+      valueBox.classList.add('show');
+      setShake('xl');
+      playAlarm();
+      vibrate([100, 50, 100, 50, 100, 50, 140]);
+
+      const fakeVals = ['₩10,000', '₩250,000', '₩1,980,000', '₩12,400,000', '₩99,999,999', '₩999,999,999', '측정 불가!!'];
+      let vi = 0;
+      const valId = every(() => {
+        valueAmount.textContent = fakeVals[vi];
+        tone(520 + vi * 130, 0.06, 'square', 0.06);
+        vi++;
+        if (vi >= fakeVals.length) clearInterval(valId);
+      }, 170);
+      burst(75, ['#ff2e55', '#ffd966', '#fff'], 1.45);
+    }, 6050);
+
+    // 7.65s: TRIPLE-TAP FINAL SEAL CARD
+    later(() => {
+      triggerFlash(160);
+      fireSlash();
+      warnTop.classList.remove('show');
+      warnBottom.classList.remove('show');
+      valueBox.classList.remove('show');
+      bgAura.className = 'bg-aura tier-rainbow';
+      sunburst.className = 'sunburst insane';
+      setShake(null);
+      phaseBadge.className = 'phase-badge rainbow';
+      phaseBadge.textContent = 'FINAL SEAL';
+      setHeadline('역대급 등장!!');
+      phaseSub.textContent = '';
+      revealCardWrap.classList.add('show');
+      playFanfare();
+      vibrate([140, 45, 200]);
+      burst(110, ['#ff2e55', '#ffd966', '#39ff9c', '#2cf6ff', '#b04cff', '#fff'], 1.65);
+    }, 7650);
+  }
+
+  function handleSealTap() {
+    if (!revealCardWrap.classList.contains('show')) return;
+    ensureAudio();
+
+    if (sealTapsLeft === 3) {
+      sealTapsLeft = 2;
+      dots[0].classList.add('broken');
+      cardCrack1.classList.add('show');
+      sealedCard.classList.add('hit-1');
+      tapHint.textContent = '한 번 더!! (2)';
+      setHeadline('봉인 1 균열!!');
+      triggerFlash(70, 'gold');
+      setShake('sm');
+      later(() => setShake(null), 220);
+      playSealHit(1);
+      vibrate([70, 30, 70]);
+      burst(45, ['#ffd966', '#fff', '#2cf6ff'], 1.25);
+      return;
+    }
+
+    if (sealTapsLeft === 2) {
+      sealTapsLeft = 1;
+      dots[1].classList.add('broken');
+      cardCrack2.classList.add('show');
+      sealedCard.classList.add('hit-2');
+      tapHint.textContent = '마지막 한 방!! (1)';
+      setHeadline('빛이 새어 나온다!!', true);
+      fireSlash();
+      triggerFlash(100);
+      setShake('lg');
+      later(() => setShake(null), 300);
+      playSealHit(2);
+      vibrate([110, 30, 140]);
+      burst(85, ['#ff2e55', '#ffd966', '#39ff9c', '#2cf6ff', '#b04cff', '#fff'], 1.55);
+      return;
+    }
+
+    // Final Tap -> Maximum Explosion -> Deadpan Silence -> "메리크리스마스 ㅋ"
+    sealTapsLeft = 0;
+    dots[2].classList.add('broken');
+    revealCardWrap.classList.remove('show');
+    playSealHit(3);
+    fireSlash();
+    triggerFlash(320);
+    setShake('xl');
+    burst(160, ['#ff2e55', '#ffd966', '#39ff9c', '#2cf6ff', '#b04cff', '#fff'], 2.1, 0.5);
+    vibrate([180, 40, 220]);
+
+    // Brief pure silence & calm cut
+    later(() => {
+      setShake(null);
+      particles = [];
+      bgAura.className = 'bg-aura tier-calm';
+      sunburst.className = 'sunburst hidden';
+      warnTop.classList.remove('show');
+      warnBottom.classList.remove('show');
+      crackOverlay.classList.remove('show');
+      soundBtn.classList.add('calm');
+      showScreen(screenResult);
+      playDeadpanPop();
+      running = false;
+    }, 380);
+  }
+
+  function resetAll() {
+    clearAllTimers();
+    running = false;
+    sealTapsLeft = 3;
+    particles = [];
+    bgAura.className = 'bg-aura';
+    sunburst.className = 'sunburst';
+    warnTop.classList.remove('show');
+    warnBottom.classList.remove('show');
+    crackOverlay.classList.remove('show');
+    valueBox.classList.remove('show');
+    soundBtn.classList.remove('calm');
+    setShake(null);
+    showScreen(screenLanding);
+  }
+
+  pullBtn.addEventListener('click', startDraw);
+  packTap.addEventListener('click', startDraw);
+  packTap.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') startDraw();
+  });
+  sealedCard.addEventListener('click', handleSealTap);
+  sealedCard.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') handleSealTap();
+  });
+  replayBtn.addEventListener('click', resetAll);
+})();
+</script>
+</body>
+</html>
