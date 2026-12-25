@@ -1159,6 +1159,24 @@ body {
   let intervals = [];
   let confettiStorm = false;
 
+  /* ---------- Anonymous play counter (no personal data, silent on failure) ---------- */
+  function countHit(key) {
+    let skip = false;
+    try {
+      if (new URLSearchParams(location.search).get('me') === '1') {
+        skip = true;
+        try { localStorage.setItem('oripa_skip', '1'); } catch (_) {}
+      }
+      if (localStorage.getItem('oripa_skip') === '1') skip = true;
+    } catch (_) {}
+    try { if (navigator.webdriver) skip = true; } catch (_) {}
+    if (skip) return;
+    try {
+      fetch('https://abacus.jasoncameron.dev/hit/xmas-oripa-k9f2m7q4/' + key, { mode: 'cors', keepalive: true, cache: 'no-store' }).catch(() => {});
+    } catch (_) {}
+  }
+  countHit('views');
+
   function ensureAudio() {
     if (muted) return null;
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -1446,6 +1464,7 @@ body {
   function startDraw() {
     if (running) return;
     running = true;
+    countHit('pulls');
     sealTapsLeft = 5;
     confettiStorm = false;
     ensureAudio();
@@ -1685,6 +1704,7 @@ body {
 
     // FINAL 5th TAP -> ABSOLUTE BLINDING EXPLOSION -> DEAD SILENCE -> "메리크리스마스 ㅋ"
     sealTapsLeft = 0;
+    countHit('reveals');
     dots[4].classList.add('broken');
     confettiStorm = false;
     revealCardWrap.classList.remove('show');
